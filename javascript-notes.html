@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript — Complete Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c10;
+  --s1:#0d1117;
+  --s2:#111820;
+  --s3:#18212e;
+  --border:#1e2d3d;
+  --js:#f7df1e;
+  --js-dim:rgba(247,223,30,0.1);
+  --js-glow:rgba(247,223,30,0.2);
+  --cyan:#00d9ff;
+  --green:#39d353;
+  --orange:#ff9500;
+  --red:#ff453a;
+  --purple:#bf5af2;
+  --pink:#ff375f;
+  --text:#dde6ed;
+  --muted:#4a5568;
+  --muted2:#718096;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.75}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#1e2d3d;border-radius:3px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:0;width:250px;height:100vh;
+  background:var(--s1);border-right:1px solid var(--border);
+  overflow-y:auto;z-index:100;
+}
+.sidebar-top{
+  padding:1.5rem 1.2rem 1.2rem;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--s1);z-index:1;
+}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:0.3rem}
+.logo-icon{
+  width:36px;height:36px;background:var(--js);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;color:#000;
+  flex-shrink:0;
+}
+.logo-text{font-weight:700;font-size:1rem;color:var(--text)}
+.logo-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted2);letter-spacing:0.1em}
+.nav-section{padding:0.7rem 1.2rem 0.2rem;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.sidebar a{
+  display:flex;align-items:center;gap:8px;padding:5px 1.2rem;
+  font-size:13px;color:var(--muted2);text-decoration:none;
+  border-left:2px solid transparent;transition:all 0.12s;
+}
+.sidebar a:hover{color:var(--text);background:var(--s2);border-left-color:var(--js)}
+.sidebar a .n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--js);min-width:20px}
+.adv-mark::after{content:'ADV';font-size:8px;margin-left:auto;background:rgba(191,90,242,0.15);color:var(--purple);padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace}
+
+/* MAIN */
+.main{margin-left:250px}
+
+/* HERO */
+.hero{
+  position:relative;padding:5rem 4rem 3.5rem;
+  border-bottom:1px solid var(--border);overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 50%,rgba(247,223,30,0.07) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 10% 80%,rgba(0,217,255,0.05) 0%,transparent 50%);
+  pointer-events:none;
+}
+.hero-tag{
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--js);
+  letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-tag::before{content:'';width:30px;height:1px;background:var(--js)}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(2.8rem,6vw,5rem);line-height:1.05;
+  letter-spacing:-0.03em;margin-bottom:1rem;
+}
+.hero h1 .js{color:var(--js)}
+.hero-sub{font-size:1.1rem;color:var(--muted2);max-width:540px;margin-bottom:2rem}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 12px;border-radius:99px;border:1px solid;letter-spacing:0.05em}
+.b-js{border-color:var(--js);color:var(--js);background:var(--js-dim)}
+.b-c{border-color:var(--cyan);color:var(--cyan);background:rgba(0,217,255,0.08)}
+.b-g{border-color:var(--green);color:var(--green);background:rgba(57,211,83,0.08)}
+.b-p{border-color:var(--purple);color:var(--purple);background:rgba(191,90,242,0.08)}
+
+/* CONTENT */
+.content{padding:0 4rem 6rem;max-width:920px}
+
+/* CHAPTER */
+.chapter{margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.ch-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--js);text-transform:uppercase;display:block;margin-bottom:0.5rem}
+.chapter h2{font-size:1.9rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.7rem}
+.chapter>p{color:var(--muted2);max-width:660px;margin-bottom:1.5rem}
+
+/* SECTION */
+.section{margin-top:2.2rem}
+.section h3{font-size:1.1rem;font-weight:600;margin-bottom:0.7rem;display:flex;align-items:center;gap:8px}
+.section h3::before{content:'▸';color:var(--js);font-size:0.9rem}
+.section p,.section ul{color:var(--muted2);margin-bottom:0.7rem}
+.section ul{padding-left:1.4rem}
+.section li{margin-bottom:3px}
+
+/* DEF */
+.def{background:var(--s2);border-left:3px solid var(--js);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin:1rem 0}
+.def-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--js);text-transform:uppercase;margin-bottom:0.4rem}
+.def p{color:var(--text);margin:0;font-size:0.95rem}
+
+/* BOXES */
+.tip{background:rgba(57,211,83,0.05);border:1px solid rgba(57,211,83,0.18);border-radius:8px;padding:0.85rem 1.1rem;margin:1rem 0;font-size:0.9rem;color:#90d4a0}
+.tip strong{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;display:block;margin-bottom:3px}
+.warn{background:rgba(255,149,0,0.05);border:1px solid rgba(255,149,0,0.18);border-radius:8px;padding:0.85rem 1.1rem;margin:1rem 0;font-size:0.9rem;color:#d4b080}
+.warn strong{color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;display:block;margin-bottom:3px}
+.job{background:rgba(191,90,242,0.05);border:1px solid rgba(191,90,242,0.18);border-radius:8px;padding:0.85rem 1.1rem;margin:1rem 0}
+.job strong{color:var(--purple);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;display:block;margin-bottom:3px}
+.job p{color:#c8a0d8;font-size:0.9rem;margin:0}
+
+/* CODE */
+.cb{background:#050810;border:1px solid var(--border);border-radius:10px;margin:1.2rem 0;overflow:hidden}
+.cb-head{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:var(--s2);border-bottom:1px solid var(--border)}
+.cb-lang{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--js);letter-spacing:0.1em}
+.dots{display:flex;gap:5px}
+.d{width:10px;height:10px;border-radius:50%}
+.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+pre{padding:1.3rem 1.5rem;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9;color:#8899aa}
+.kw{color:#ff79c6}
+.fn{color:#f7df1e}
+.str{color:#39d353}
+.num{color:#ff9500}
+.cmt{color:#3d5166;font-style:italic}
+.obj{color:#00d9ff}
+.op{color:#ff79c6}
+.var{color:#bf5af2}
+.cls{color:#ff375f}
+.tx{color:#8899aa}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:1.1rem 0;font-size:0.88rem}
+th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);padding:7px 10px;text-align:left}
+td{padding:7px 10px;border-bottom:1px solid #111820;color:var(--muted2);vertical-align:top}
+tr:hover td{background:var(--s2)}
+td code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--s2);padding:1px 5px;border-radius:4px;color:var(--js)}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px;margin:1.1rem 0}
+.card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:0.9rem 1rem;transition:border-color 0.15s}
+.card:hover{border-color:rgba(247,223,30,0.3)}
+.card .icon{font-size:1.2rem;margin-bottom:6px}
+.card h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.card p{font-size:11px;color:var(--muted)}
+
+/* PROJECT */
+.project{background:var(--s2);border:1px solid var(--border);border-radius:12px;margin:1.5rem 0;overflow:hidden}
+.proj-head{background:var(--s3);padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.proj-num{width:34px;height:34px;border-radius:7px;background:var(--js-dim);border:1px solid rgba(247,223,30,0.3);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--js);font-weight:600;flex-shrink:0}
+.proj-title{font-size:0.95rem;font-weight:700;color:var(--text)}
+.proj-sub{font-size:11px;color:var(--muted2);margin-top:2px}
+.proj-level{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 9px;border-radius:99px;letter-spacing:0.08em;white-space:nowrap}
+.lb{background:rgba(57,211,83,0.1);color:var(--green);border:1px solid rgba(57,211,83,0.25)}
+.lm{background:rgba(247,223,30,0.1);color:var(--js);border:1px solid rgba(247,223,30,0.25)}
+.la{background:rgba(255,69,58,0.1);color:var(--red);border:1px solid rgba(255,69,58,0.25)}
+.proj-body{padding:1.1rem 1.4rem}
+.proj-desc{color:var(--muted2);font-size:0.93rem;margin-bottom:0.9rem}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:0.8rem}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--border);color:var(--muted2);padding:2px 9px;border-radius:99px}
+
+code{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:4px;color:var(--js);border:1px solid var(--border)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border) 30%,var(--border) 70%,transparent);margin:3rem 0}
+footer{border-top:1px solid var(--border);padding:2rem 4rem;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .hero,.content{padding-left:1.4rem;padding-right:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-top">
+    <div class="logo">
+      <div class="logo-icon">JS</div>
+      <div>
+        <div class="logo-text">JavaScript</div>
+        <div class="logo-sub">// complete notes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-section">Basics</div>
+  <a href="#ch1"><span class="n">01</span>Introduction</a>
+  <a href="#ch2"><span class="n">02</span>Variables & Types</a>
+  <a href="#ch3"><span class="n">03</span>Operators</a>
+  <a href="#ch4"><span class="n">04</span>Conditionals</a>
+  <a href="#ch5"><span class="n">05</span>Loops</a>
+  <a href="#ch6"><span class="n">06</span>Functions</a>
+  <a href="#ch7"><span class="n">07</span>Arrays</a>
+  <a href="#ch8"><span class="n">08</span>Objects</a>
+
+  <div class="nav-section">Intermediate</div>
+  <a href="#ch9"><span class="n">09</span>DOM Manipulation</a>
+  <a href="#ch10"><span class="n">10</span>Events</a>
+  <a href="#ch11"><span class="n">11</span>ES6+ Features</a>
+  <a href="#ch12"><span class="n">12</span>Array Methods</a>
+  <a href="#ch13"><span class="n">13</span>Callbacks & Promises</a>
+  <a href="#ch14"><span class="n">14</span>Async / Await</a>
+  <a href="#ch15"><span class="n">15</span>Fetch API</a>
+
+  <div class="nav-section">Advanced</div>
+  <a href="#ch16" class="adv-mark"><span class="n">16</span>Closures & Scope</a>
+  <a href="#ch17" class="adv-mark"><span class="n">17</span>Prototypes & OOP</a>
+  <a href="#ch18" class="adv-mark"><span class="n">18</span>Error Handling</a>
+  <a href="#ch19" class="adv-mark"><span class="n">19</span>Modules (ESM)</a>
+  <a href="#ch20" class="adv-mark"><span class="n">20</span>Design Patterns</a>
+  <a href="#ch21" class="adv-mark"><span class="n">21</span>Web APIs</a>
+  <a href="#ch22" class="adv-mark"><span class="n">22</span>Performance</a>
+
+  <div class="nav-section">Projects</div>
+  <a href="#proj"><span class="n">🏗</span>Job Projects</a>
+  <a href="#interview"><span class="n">💼</span>Interview Prep</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+<header class="hero">
+  <div class="hero-tag">Complete Study Notes 2025</div>
+  <h1>Master <span class="js">JavaScript</span><br>From Zero to Job-Ready</h1>
+  <p class="hero-sub">Basics → Advanced → Real Projects — har ek concept examples ke saath, job-ready banaane ke liye.</p>
+  <div class="badges">
+    <span class="badge b-js">ES2024</span>
+    <span class="badge b-c">Job Oriented</span>
+    <span class="badge b-g">Real Projects</span>
+    <span class="badge b-p">Advanced Patterns</span>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- ══ CH1 ══ -->
+<div class="chapter" id="ch1">
+  <span class="ch-label">Chapter 01 — Basics</span>
+  <h2>Introduction to JavaScript</h2>
+  <p>JavaScript browser mein chalti hai, server pe bhi (Node.js), mobile mein bhi (React Native). Duniya ki sabse zyada use hone wali programming language.</p>
+
+  <div class="def">
+    <div class="def-label">Definition</div>
+    <p><strong>JavaScript</strong> ek high-level, interpreted, dynamically-typed programming language hai. Yeh HTML aur CSS ke saath teesra pillar hai web development ka. JS se aap pages ko interactive banate ho — click karo, data fetch karo, animations chalao, forms validate karo.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Hello World + Where to Write</span></div>
+    <pre><span class="cmt">// ── 3 jagah JS likh sakte ho ──</span>
+
+<span class="cmt">// 1. HTML file mein inline (avoid karo)</span>
+<span class="cmt">// &lt;button onclick="alert('Hello!')"&gt;Click&lt;/button&gt;</span>
+
+<span class="cmt">// 2. &lt;script&gt; tag mein</span>
+<span class="cmt">// &lt;script&gt; ... code ... &lt;/script&gt;</span>
+
+<span class="cmt">// 3. External file (best practice)</span>
+<span class="cmt">// &lt;script src="script.js" defer&gt;&lt;/script&gt;</span>
+
+<span class="cmt">// Browser console mein output dekhna:</span>
+console.<span class="fn">log</span>(<span class="str">"Hello, JavaScript!"</span>)   <span class="cmt">// most used</span>
+console.<span class="fn">warn</span>(<span class="str">"Warning message"</span>)
+console.<span class="fn">error</span>(<span class="str">"Error message"</span>)
+console.<span class="fn">table</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>])           <span class="cmt">// table format</span>
+console.<span class="fn">time</span>(<span class="str">'test'</span>); console.<span class="fn">timeEnd</span>(<span class="str">'test'</span>)  <span class="cmt">// timing</span>
+
+<span class="cmt">// User ko dialog box dikhana:</span>
+<span class="fn">alert</span>(<span class="str">"Namaste!"</span>)
+<span class="kw">let</span> name = <span class="fn">prompt</span>(<span class="str">"Aapka naam?"</span>)
+<span class="kw">let</span> yes = <span class="fn">confirm</span>(<span class="str">"Sure ho?"</span>)  <span class="cmt">// true/false</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH2 ══ -->
+<div class="chapter" id="ch2">
+  <span class="ch-label">Chapter 02 — Basics</span>
+  <h2>Variables & Data Types</h2>
+
+  <div class="def">
+    <div class="def-label">Definition</div>
+    <p>Variables data store karne ke liye containers hain. JS mein 3 ways hain: <code>var</code> (old, avoid), <code>let</code> (changeable), <code>const</code> (fixed). JS <strong>dynamically typed</strong> hai — type automatically decide hota hai.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Variables & All Data Types</span></div>
+    <pre><span class="cmt">// ── Variables ──</span>
+<span class="kw">let</span> age = <span class="num">22</span>              <span class="cmt">// changeable</span>
+<span class="kw">const</span> PI = <span class="num">3.14159</span>       <span class="cmt">// never changes</span>
+<span class="kw">var</span> old = <span class="str">"avoid this"</span>   <span class="cmt">// old way, function-scoped</span>
+
+<span class="cmt">// ── Primitive Types (7 types) ──</span>
+<span class="kw">let</span> str   = <span class="str">"Rahul"</span>        <span class="cmt">// String</span>
+<span class="kw">let</span> num   = <span class="num">42</span>            <span class="cmt">// Number (int + float dono)</span>
+<span class="kw">let</span> dec   = <span class="num">3.14</span>          <span class="cmt">// Number (float)</span>
+<span class="kw">let</span> bool  = <span class="kw">true</span>          <span class="cmt">// Boolean</span>
+<span class="kw">let</span> empty = <span class="kw">null</span>          <span class="cmt">// Intentionally empty</span>
+<span class="kw">let</span> undef               <span class="cmt">// undefined (declared, not assigned)</span>
+<span class="kw">let</span> id    = Symbol(<span class="str">'id'</span>) <span class="cmt">// Symbol (unique)</span>
+<span class="kw">let</span> big   = <span class="num">9007199254740991n</span>  <span class="cmt">// BigInt</span>
+
+<span class="cmt">// ── Reference Types ──</span>
+<span class="kw">let</span> arr = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]                        <span class="cmt">// Array</span>
+<span class="kw">let</span> obj = { name: <span class="str">"Priya"</span>, age: <span class="num">23</span> }      <span class="cmt">// Object</span>
+<span class="kw">let</span> fn  = <span class="kw">function</span>() {}                    <span class="cmt">// Function</span>
+
+<span class="cmt">// ── Type Checking ──</span>
+<span class="kw">typeof</span> <span class="str">"hello"</span>     <span class="cmt">// "string"</span>
+<span class="kw">typeof</span> <span class="num">42</span>          <span class="cmt">// "number"</span>
+<span class="kw">typeof</span> <span class="kw">true</span>        <span class="cmt">// "boolean"</span>
+<span class="kw">typeof</span> <span class="kw">null</span>        <span class="cmt">// "object" ← famous JS bug!</span>
+<span class="kw">typeof</span> <span class="kw">undefined</span>   <span class="cmt">// "undefined"</span>
+<span class="kw">typeof</span> []          <span class="cmt">// "object"</span>
+Array.<span class="fn">isArray</span>([])  <span class="cmt">// true ← array check karne ka sahi tarika</span>
+
+<span class="cmt">// ── Type Conversion ──</span>
+<span class="fn">Number</span>(<span class="str">"42"</span>)      <span class="cmt">// 42</span>
+<span class="fn">Number</span>(<span class="str">"abc"</span>)     <span class="cmt">// NaN (Not a Number)</span>
+<span class="fn">String</span>(<span class="num">123</span>)       <span class="cmt">// "123"</span>
+<span class="fn">Boolean</span>(<span class="num">0</span>)        <span class="cmt">// false</span>
+<span class="fn">Boolean</span>(<span class="str">""</span>)       <span class="cmt">// false</span>
+<span class="fn">Boolean</span>(<span class="str">"hello"</span>)  <span class="cmt">// true</span>
+parseInt(<span class="str">"42px"</span>)  <span class="cmt">// 42</span>
+parseFloat(<span class="str">"3.14abc"</span>) <span class="cmt">// 3.14</span></pre>
+  </div>
+
+  <div class="section">
+    <h3>Strings — Important Methods</h3>
+    <div class="cb">
+      <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — String Methods</span></div>
+      <pre><span class="kw">let</span> str = <span class="str">"  Hello, World!  "</span>
+
+str.<span class="fn">length</span>                   <span class="cmt">// 18</span>
+str.<span class="fn">trim</span>()                    <span class="cmt">// "Hello, World!" (whitespace hatao)</span>
+str.<span class="fn">toLowerCase</span>()             <span class="cmt">// "hello, world!"</span>
+str.<span class="fn">toUpperCase</span>()             <span class="cmt">// "HELLO, WORLD!"</span>
+str.<span class="fn">includes</span>(<span class="str">"World"</span>)         <span class="cmt">// true</span>
+str.<span class="fn">startsWith</span>(<span class="str">"Hello"</span>)       <span class="cmt">// false (space hai shuru mein)</span>
+str.<span class="fn">replace</span>(<span class="str">"World"</span>, <span class="str">"JS"</span>)    <span class="cmt">// "  Hello, JS!  "</span>
+str.<span class="fn">replaceAll</span>(<span class="str">"l"</span>, <span class="str">"L"</span>)     <span class="cmt">// saare l → L</span>
+str.<span class="fn">split</span>(<span class="str">","</span>)                 <span class="cmt">// ["  Hello", " World!  "]</span>
+str.<span class="fn">slice</span>(<span class="num">2</span>, <span class="num">7</span>)                <span class="cmt">// "Hello"</span>
+str.<span class="fn">indexOf</span>(<span class="str">"o"</span>)              <span class="cmt">// 4</span>
+str.<span class="fn">repeat</span>(<span class="num">2</span>)                  <span class="cmt">// repeat karo</span>
+str.<span class="fn">padStart</span>(<span class="num">10</span>, <span class="str">'0'</span>)         <span class="cmt">// "0000Hello" (left padding)</span>
+
+<span class="cmt">// Template Literals (backticks) — best way</span>
+<span class="kw">let</span> name = <span class="str">"Rahul"</span>
+<span class="kw">let</span> age = <span class="num">22</span>
+<span class="kw">let</span> msg = <span class="str">`Hello ${name}, you are ${age} years old!`</span>
+<span class="kw">let</span> multiline = <span class="str">`Line 1
+Line 2
+Line 3`</span></pre>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CH3 ══ -->
+<div class="chapter" id="ch3">
+  <span class="ch-label">Chapter 03 — Basics</span>
+  <h2>Operators</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — All Operators</span></div>
+    <pre><span class="cmt">// ── Arithmetic ──</span>
+<span class="num">10</span> + <span class="num">3</span>   <span class="cmt">// 13 (addition)</span>
+<span class="num">10</span> - <span class="num">3</span>   <span class="cmt">// 7  (subtraction)</span>
+<span class="num">10</span> * <span class="num">3</span>   <span class="cmt">// 30 (multiplication)</span>
+<span class="num">10</span> / <span class="num">3</span>   <span class="cmt">// 3.33 (division)</span>
+<span class="num">10</span> % <span class="num">3</span>   <span class="cmt">// 1  (remainder/modulo)</span>
+<span class="num">2</span> ** <span class="num">8</span>   <span class="cmt">// 256 (exponent)</span>
+
+<span class="cmt">// ── Comparison ──</span>
+<span class="num">5</span> == <span class="str">"5"</span>   <span class="cmt">// true  (loose, type convert karta hai)</span>
+<span class="num">5</span> === <span class="str">"5"</span>  <span class="cmt">// false (strict, type bhi check karta hai) ← ALWAYS USE THIS</span>
+<span class="num">5</span> != <span class="num">3</span>    <span class="cmt">// true</span>
+<span class="num">5</span> !== <span class="str">"5"</span> <span class="cmt">// true  (strict not equal)</span>
+<span class="num">5</span> > <span class="num">3</span>     <span class="cmt">// true</span>
+<span class="num">5</span> <= <span class="num">5</span>    <span class="cmt">// true</span>
+
+<span class="cmt">// ── Logical ──</span>
+<span class="kw">true</span> &amp;&amp; <span class="kw">false</span>   <span class="cmt">// false (AND — dono true chahiye)</span>
+<span class="kw">true</span> || <span class="kw">false</span>   <span class="cmt">// true  (OR  — ek bhi true ho)</span>
+!<span class="kw">true</span>           <span class="cmt">// false (NOT)</span>
+
+<span class="cmt">// ── Assignment ──</span>
+<span class="kw">let</span> x = <span class="num">10</span>
+x += <span class="num">5</span>    <span class="cmt">// x = 15</span>
+x -= <span class="num">3</span>    <span class="cmt">// x = 12</span>
+x *= <span class="num">2</span>    <span class="cmt">// x = 24</span>
+x /= <span class="num">4</span>    <span class="cmt">// x = 6</span>
+x++        <span class="cmt">// x = 7 (increment)</span>
+x--        <span class="cmt">// x = 6 (decrement)</span>
+
+<span class="cmt">// ── Nullish Coalescing (??) ──</span>
+<span class="kw">let</span> user = <span class="kw">null</span>
+<span class="kw">let</span> name = user ?? <span class="str">"Guest"</span>    <span class="cmt">// "Guest" (sirf null/undefined pe)</span>
+
+<span class="cmt">// ── Optional Chaining (?.) ──</span>
+<span class="kw">let</span> city = user?.address?.city   <span class="cmt">// undefined (no error!)</span>
+user?.greet?.()                   <span class="cmt">// function bhi safe call kar sakte ho</span>
+
+<span class="cmt">// ── Ternary ──</span>
+<span class="kw">let</span> status = age >= <span class="num">18</span> ? <span class="str">"Adult"</span> : <span class="str">"Minor"</span>
+
+<span class="cmt">// ── Spread & Rest ──</span>
+<span class="kw">let</span> arr1 = [<span class="num">1</span>, <span class="num">2</span>]
+<span class="kw">let</span> arr2 = [...arr1, <span class="num">3</span>, <span class="num">4</span>]    <span class="cmt">// [1, 2, 3, 4] (spread)</span>
+<span class="kw">function</span> <span class="fn">sum</span>(...nums) {        <span class="cmt">// rest — baaki sab collect karo</span>
+  <span class="kw">return</span> nums.<span class="fn">reduce</span>((a, b) =&gt; a + b, <span class="num">0</span>)
+}</pre>
+    </div>
+
+  <div class="warn">
+    <strong>⚠ IMPORTANT</strong>
+    Hamesha <code>===</code> use karo, kabhi <code>==</code> nahi. <code>==</code> type coercion karta hai jo unexpected bugs deta hai: <code>0 == false</code> is <code>true</code> ← yeh wrong lagta hai!
+  </div>
+</div>
+
+<!-- ══ CH4 ══ -->
+<div class="chapter" id="ch4">
+  <span class="ch-label">Chapter 04 — Basics</span>
+  <h2>Conditionals</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — if/else, switch, Truthy/Falsy</span></div>
+    <pre><span class="cmt">// ── if / else if / else ──</span>
+<span class="kw">let</span> score = <span class="num">75</span>
+
+<span class="kw">if</span> (score >= <span class="num">90</span>) {
+  console.<span class="fn">log</span>(<span class="str">"A grade"</span>)
+} <span class="kw">else if</span> (score >= <span class="num">75</span>) {
+  console.<span class="fn">log</span>(<span class="str">"B grade"</span>)
+} <span class="kw">else if</span> (score >= <span class="num">60</span>) {
+  console.<span class="fn">log</span>(<span class="str">"C grade"</span>)
+} <span class="kw">else</span> {
+  console.<span class="fn">log</span>(<span class="str">"Fail"</span>)
+}
+
+<span class="cmt">// ── switch ──</span>
+<span class="kw">let</span> day = <span class="str">"Monday"</span>
+<span class="kw">switch</span> (day) {
+  <span class="kw">case</span> <span class="str">"Saturday"</span>:
+  <span class="kw">case</span> <span class="str">"Sunday"</span>:
+    console.<span class="fn">log</span>(<span class="str">"Weekend!"</span>)
+    <span class="kw">break</span>
+  <span class="kw">case</span> <span class="str">"Monday"</span>:
+    console.<span class="fn">log</span>(<span class="str">"Weekday"</span>)
+    <span class="kw">break</span>
+  <span class="kw">default</span>:
+    console.<span class="fn">log</span>(<span class="str">"Other day"</span>)
+}
+
+<span class="cmt">// ── Truthy & Falsy ──</span>
+<span class="cmt">// FALSY values (condition mein false maane jaate hain):</span>
+<span class="cmt">// false, 0, "", null, undefined, NaN</span>
+
+<span class="cmt">// TRUTHY values (baaki sab):</span>
+<span class="cmt">// "0", [], {}, "false", 1, -1, etc.</span>
+
+<span class="kw">if</span> (<span class="str">""</span>) console.<span class="fn">log</span>(<span class="str">"nahi chalega"</span>)      <span class="cmt">// falsy</span>
+<span class="kw">if</span> ([]) console.<span class="fn">log</span>(<span class="str">"chalega!"</span>)           <span class="cmt">// truthy (empty array!)</span>
+<span class="kw">if</span> (<span class="str">"0"</span>) console.<span class="fn">log</span>(<span class="str">"chalega!"</span>)          <span class="cmt">// truthy (non-empty string)</span>
+
+<span class="cmt">// ── Short-circuit tricks ──</span>
+<span class="kw">let</span> username = <span class="str">""</span> || <span class="str">"Guest"</span>    <span class="cmt">// "Guest"</span>
+<span class="kw">let</span> display = user &amp;&amp; user.name  <span class="cmt">// sirf user ho toh name nikalo</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH5 ══ -->
+<div class="chapter" id="ch5">
+  <span class="ch-label">Chapter 05 — Basics</span>
+  <h2>Loops</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — All Loop Types</span></div>
+    <pre><span class="cmt">// ── for loop ──</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+  console.<span class="fn">log</span>(i)   <span class="cmt">// 0 1 2 3 4</span>
+}
+
+<span class="cmt">// ── while loop ──</span>
+<span class="kw">let</span> count = <span class="num">0</span>
+<span class="kw">while</span> (count &lt; <span class="num">3</span>) {
+  console.<span class="fn">log</span>(count++)
+}
+
+<span class="cmt">// ── do...while (kam se kam ek baar ──</span>
+<span class="kw">do</span> {
+  console.<span class="fn">log</span>(<span class="str">"Ek baar zaroor chalta hai"</span>)
+} <span class="kw">while</span> (<span class="kw">false</span>)
+
+<span class="cmt">// ── for...of (arrays, strings, iterables) ──</span>
+<span class="kw">const</span> fruits = [<span class="str">'mango'</span>, <span class="str">'banana'</span>, <span class="str">'apple'</span>]
+<span class="kw">for</span> (<span class="kw">const</span> fruit <span class="kw">of</span> fruits) {
+  console.<span class="fn">log</span>(fruit)
+}
+
+<span class="cmt">// ── for...in (objects ke keys) ──</span>
+<span class="kw">const</span> person = { name: <span class="str">'Rahul'</span>, age: <span class="num">22</span>, city: <span class="str">'Delhi'</span> }
+<span class="kw">for</span> (<span class="kw">const</span> key <span class="kw">in</span> person) {
+  console.<span class="fn">log</span>(`${key}: ${person[key]}`)
+}
+
+<span class="cmt">// ── break & continue ──</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; <span class="num">10</span>; i++) {
+  <span class="kw">if</span> (i === <span class="num">3</span>) <span class="kw">continue</span>   <span class="cmt">// 3 skip karo</span>
+  <span class="kw">if</span> (i === <span class="num">7</span>) <span class="kw">break</span>      <span class="cmt">// 7 pe rok do</span>
+  console.<span class="fn">log</span>(i)           <span class="cmt">// 0 1 2 4 5 6</span>
+}</pre>
+  </div>
+</div>
+
+<!-- ══ CH6 ══ -->
+<div class="chapter" id="ch6">
+  <span class="ch-label">Chapter 06 — Basics</span>
+  <h2>Functions</h2>
+  <p>Functions reusable code blocks hain. JS mein functions "first-class citizens" hain — variable mein store ho sakte hain, argument mein pass ho sakte hain, return bhi ho sakte hain.</p>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — All Function Types</span></div>
+    <pre><span class="cmt">// ── 1. Function Declaration (hoisted) ──</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name) {
+  <span class="kw">return</span> <span class="str">`Hello, ${name}!`</span>
+}
+<span class="fn">greet</span>(<span class="str">"Rahul"</span>)   <span class="cmt">// "Hello, Rahul!"</span>
+
+<span class="cmt">// ── 2. Function Expression ──</span>
+<span class="kw">const</span> <span class="fn">add</span> = <span class="kw">function</span>(a, b) {
+  <span class="kw">return</span> a + b
+}
+
+<span class="cmt">// ── 3. Arrow Function (ES6) — most common ──</span>
+<span class="kw">const</span> <span class="fn">multiply</span> = (a, b) =&gt; a * b     <span class="cmt">// one-liner, implicit return</span>
+<span class="kw">const</span> <span class="fn">square</span> = n =&gt; n * n               <span class="cmt">// single param, no parens</span>
+<span class="kw">const</span> <span class="fn">getUser</span> = () =&gt; ({ name: <span class="str">'Rahul'</span> }) <span class="cmt">// object return: wrap in ()</span>
+
+<span class="cmt">// ── Default Parameters ──</span>
+<span class="kw">function</span> <span class="fn">createUser</span>(name = <span class="str">'Guest'</span>, role = <span class="str">'user'</span>) {
+  <span class="kw">return</span> { name, role }   <span class="cmt">// shorthand: name:name se name</span>
+}
+<span class="fn">createUser</span>()              <span class="cmt">// { name: 'Guest', role: 'user' }</span>
+<span class="fn">createUser</span>(<span class="str">'Priya'</span>, <span class="str">'admin'</span>) <span class="cmt">// { name: 'Priya', role: 'admin' }</span>
+
+<span class="cmt">// ── Rest Parameters ──</span>
+<span class="kw">function</span> <span class="fn">sum</span>(...numbers) {
+  <span class="kw">return</span> numbers.<span class="fn">reduce</span>((total, n) =&gt; total + n, <span class="num">0</span>)
+}
+<span class="fn">sum</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>)  <span class="cmt">// 15</span>
+
+<span class="cmt">// ── Higher Order Functions ──</span>
+<span class="kw">function</span> <span class="fn">applyTwice</span>(fn, value) {
+  <span class="kw">return</span> <span class="fn">fn</span>(<span class="fn">fn</span>(value))
+}
+<span class="fn">applyTwice</span>(x =&gt; x * <span class="num">2</span>, <span class="num">5</span>)   <span class="cmt">// 20 (5*2=10, 10*2=20)</span>
+
+<span class="cmt">// ── IIFE (Immediately Invoked Function Expression) ──</span>
+(<span class="kw">function</span>() {
+  console.<span class="fn">log</span>(<span class="str">"Turant chalta hai!"</span>)
+})()
+
+<span class="cmt">// ── Pure Functions (side effects nahi) ──</span>
+<span class="kw">const</span> <span class="fn">double</span> = (n) =&gt; n * <span class="num">2</span>    <span class="cmt">// ✅ pure: same input = same output</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH7 ══ -->
+<div class="chapter" id="ch7">
+  <span class="ch-label">Chapter 07 — Basics</span>
+  <h2>Arrays</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Arrays Complete</span></div>
+    <pre><span class="kw">let</span> fruits = [<span class="str">'mango'</span>, <span class="str">'apple'</span>, <span class="str">'banana'</span>]
+
+<span class="cmt">// ── Access ──</span>
+fruits[<span class="num">0</span>]           <span class="cmt">// 'mango'</span>
+fruits.<span class="fn">at</span>(-<span class="num">1</span>)       <span class="cmt">// 'banana' (last element)</span>
+fruits.<span class="fn">length</span>       <span class="cmt">// 3</span>
+
+<span class="cmt">// ── Add/Remove ──</span>
+fruits.<span class="fn">push</span>(<span class="str">'orange'</span>)    <span class="cmt">// end mein add: ['mango','apple','banana','orange']</span>
+fruits.<span class="fn">pop</span>()            <span class="cmt">// end se remove: 'orange' wapas aata hai</span>
+fruits.<span class="fn">unshift</span>(<span class="str">'grape'</span>) <span class="cmt">// shuru mein add</span>
+fruits.<span class="fn">shift</span>()          <span class="cmt">// shuru se remove</span>
+fruits.<span class="fn">splice</span>(<span class="num">1</span>, <span class="num">1</span>)     <span class="cmt">// index 1 se 1 item remove</span>
+fruits.<span class="fn">splice</span>(<span class="num">1</span>, <span class="num">0</span>, <span class="str">'kiwi'</span>) <span class="cmt">// index 1 pe insert</span>
+
+<span class="cmt">// ── Search ──</span>
+fruits.<span class="fn">includes</span>(<span class="str">'apple'</span>)  <span class="cmt">// true</span>
+fruits.<span class="fn">indexOf</span>(<span class="str">'apple'</span>)   <span class="cmt">// 1</span>
+fruits.<span class="fn">find</span>(f =&gt; f.<span class="fn">startsWith</span>(<span class="str">'a'</span>))  <span class="cmt">// 'apple'</span>
+fruits.<span class="fn">findIndex</span>(f =&gt; f === <span class="str">'apple'</span>) <span class="cmt">// 1</span>
+fruits.<span class="fn">some</span>(f =&gt; f.length > <span class="num">5</span>)       <span class="cmt">// true (koi ek match karo)</span>
+fruits.<span class="fn">every</span>(f =&gt; f.length > <span class="num">2</span>)      <span class="cmt">// true (sab match karo)</span>
+
+<span class="cmt">// ── Transform ──</span>
+fruits.<span class="fn">slice</span>(<span class="num">0</span>, <span class="num">2</span>)          <span class="cmt">// ['mango','apple'] (original nahi badla)</span>
+fruits.<span class="fn">reverse</span>()            <span class="cmt">// reverse (in-place)</span>
+fruits.<span class="fn">sort</span>()               <span class="cmt">// alphabetical sort</span>
+[<span class="num">3</span>,<span class="num">1</span>,<span class="num">2</span>].<span class="fn">sort</span>((a,b) =&gt; a-b)  <span class="cmt">// [1,2,3] numerical sort</span>
+fruits.<span class="fn">join</span>(<span class="str">' - '</span>)          <span class="cmt">// "mango - apple - banana"</span>
+
+[<span class="num">1</span>,[<span class="num">2</span>,[<span class="num">3</span>]]].<span class="fn">flat</span>(<span class="num">2</span>)          <span class="cmt">// [1,2,3] (nested array flat karo)</span>
+[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>].<span class="fn">fill</span>(<span class="num">0</span>, <span class="num">1</span>)           <span class="cmt">// [1,0,0]</span>
+
+<span class="cmt">// ── Spread (copy/merge) ──</span>
+<span class="kw">const</span> copy = [...fruits]
+<span class="kw">const</span> merged = [...fruits, ...[<span class="str">'grape'</span>, <span class="str">'kiwi'</span>]]
+
+<span class="cmt">// ── Destructuring ──</span>
+<span class="kw">const</span> [first, second, ...rest] = fruits
+console.<span class="fn">log</span>(first)   <span class="cmt">// 'mango'</span>
+console.<span class="fn">log</span>(rest)    <span class="cmt">// ['banana']</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH8 ══ -->
+<div class="chapter" id="ch8">
+  <span class="ch-label">Chapter 08 — Basics</span>
+  <h2>Objects</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Objects Complete</span></div>
+    <pre><span class="kw">const</span> user = {
+  name: <span class="str">'Rahul'</span>,
+  age: <span class="num">22</span>,
+  city: <span class="str">'Delhi'</span>,
+  skills: [<span class="str">'JS'</span>, <span class="str">'React'</span>],
+  address: { pin: <span class="str">'110001'</span> },
+  <span class="fn">greet</span>() { <span class="kw">return</span> <span class="str">`Hi, I'm ${<span class="kw">this</span>.name}`</span> }   <span class="cmt">// method</span>
+}
+
+<span class="cmt">// ── Access ──</span>
+user.name         <span class="cmt">// 'Rahul' (dot notation)</span>
+user[<span class="str">'city'</span>]      <span class="cmt">// 'Delhi' (bracket — dynamic keys ke liye)</span>
+user.address.pin  <span class="cmt">// '110001' (nested)</span>
+user?.phone       <span class="cmt">// undefined (safe — no error)</span>
+
+<span class="cmt">// ── Add / Update / Delete ──</span>
+user.email = <span class="str">'rahul@email.com'</span>   <span class="cmt">// add</span>
+user.age = <span class="num">23</span>                     <span class="cmt">// update</span>
+<span class="kw">delete</span> user.city                  <span class="cmt">// delete</span>
+
+<span class="cmt">// ── Destructuring ──</span>
+<span class="kw">const</span> { name, age, city = <span class="str">'Unknown'</span> } = user   <span class="cmt">// default value</span>
+<span class="kw">const</span> { name: fullName } = user  <span class="cmt">// rename karo</span>
+
+<span class="cmt">// ── Spread (copy/merge) ──</span>
+<span class="kw">const</span> copy = { ...user }
+<span class="kw">const</span> updated = { ...user, age: <span class="num">24</span>, email: <span class="str">'new@mail.com'</span> }
+
+<span class="cmt">// ── Object Methods ──</span>
+Object.<span class="fn">keys</span>(user)    <span class="cmt">// ['name','age','skills','address','greet']</span>
+Object.<span class="fn">values</span>(user)  <span class="cmt">// ['Rahul', 22, [...], {...}, fn]</span>
+Object.<span class="fn">entries</span>(user) <span class="cmt">// [['name','Rahul'], ['age',22], ...]</span>
+Object.<span class="fn">assign</span>({}, user, { age: <span class="num">24</span> })   <span class="cmt">// merge</span>
+Object.<span class="fn">freeze</span>(user)  <span class="cmt">// changes rokna</span>
+Object.<span class="fn">hasOwn</span>(user, <span class="str">'name'</span>)  <span class="cmt">// true</span>
+
+<span class="cmt">// ── Computed property names ──</span>
+<span class="kw">const</span> key = <span class="str">'score'</span>
+<span class="kw">const</span> obj = { [key]: <span class="num">100</span> }   <span class="cmt">// { score: 100 }</span>
+
+<span class="cmt">// ── Optional chaining + nullish ──</span>
+<span class="kw">const</span> pinCode = user?.address?.pin ?? <span class="str">'N/A'</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH9 ══ -->
+<div class="chapter" id="ch9">
+  <span class="ch-label">Chapter 09 — Intermediate</span>
+  <h2>DOM Manipulation</h2>
+  <p>DOM (Document Object Model) se aap HTML elements ko JavaScript se read, modify, create aur delete kar sakte ho.</p>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — DOM Complete Guide</span></div>
+    <pre><span class="cmt">// ── Select Elements ──</span>
+document.<span class="fn">getElementById</span>(<span class="str">'main'</span>)          <span class="cmt">// ek element (id se)</span>
+document.<span class="fn">querySelector</span>(<span class="str">'.card'</span>)          <span class="cmt">// pehla match (CSS selector)</span>
+document.<span class="fn">querySelectorAll</span>(<span class="str">'li'</span>)           <span class="cmt">// sab li elements (NodeList)</span>
+document.<span class="fn">getElementsByClassName</span>(<span class="str">'btn'</span>)   <span class="cmt">// class se</span>
+
+<span class="cmt">// ── Read & Change Content ──</span>
+<span class="kw">const</span> heading = document.<span class="fn">querySelector</span>(<span class="str">'h1'</span>)
+heading.textContent          <span class="cmt">// text padho</span>
+heading.textContent = <span class="str">'New Title'</span>  <span class="cmt">// text badlo</span>
+heading.innerHTML = <span class="str">'&lt;span&gt;Bold&lt;/span&gt;'</span>   <span class="cmt">// HTML insert karo (careful!)</span>
+
+<span class="cmt">// ── Attributes ──</span>
+<span class="kw">const</span> img = document.<span class="fn">querySelector</span>(<span class="str">'img'</span>)
+img.<span class="fn">getAttribute</span>(<span class="str">'src'</span>)
+img.<span class="fn">setAttribute</span>(<span class="str">'alt'</span>, <span class="str">'New alt text'</span>)
+img.<span class="fn">removeAttribute</span>(<span class="str">'alt'</span>)
+img.src = <span class="str">'new.jpg'</span>   <span class="cmt">// direct property bhi work karta hai</span>
+
+<span class="cmt">// ── CSS Classes ──</span>
+<span class="kw">const</span> box = document.<span class="fn">querySelector</span>(<span class="str">'.box'</span>)
+box.classList.<span class="fn">add</span>(<span class="str">'active'</span>)
+box.classList.<span class="fn">remove</span>(<span class="str">'hidden'</span>)
+box.classList.<span class="fn">toggle</span>(<span class="str">'dark-mode'</span>)  <span class="cmt">// add ya remove</span>
+box.classList.<span class="fn">contains</span>(<span class="str">'active'</span>) <span class="cmt">// true/false</span>
+
+<span class="cmt">// ── Inline Styles ──</span>
+box.style.color = <span class="str">'red'</span>
+box.style.backgroundColor = <span class="str">'blue'</span>   <span class="cmt">// camelCase</span>
+box.style.cssText = <span class="str">'color:red; font-size:18px'</span>
+
+<span class="cmt">// ── Create & Add Elements ──</span>
+<span class="kw">const</span> li = document.<span class="fn">createElement</span>(<span class="str">'li'</span>)
+li.textContent = <span class="str">'New Item'</span>
+li.classList.<span class="fn">add</span>(<span class="str">'item'</span>)
+document.<span class="fn">querySelector</span>(<span class="str">'ul'</span>).<span class="fn">appendChild</span>(li)      <span class="cmt">// end mein add</span>
+document.<span class="fn">querySelector</span>(<span class="str">'ul'</span>).<span class="fn">prepend</span>(li)          <span class="cmt">// start mein add</span>
+document.<span class="fn">querySelector</span>(<span class="str">'ul'</span>).<span class="fn">insertAdjacentHTML</span>(    <span class="cmt">// string se</span>
+  <span class="str">'beforeend'</span>, <span class="str">'&lt;li&gt;Item&lt;/li&gt;'</span>
+)
+
+<span class="cmt">// ── Remove Elements ──</span>
+li.<span class="fn">remove</span>()  <span class="cmt">// modern way</span>
+
+<span class="cmt">// ── Traverse DOM ──</span>
+<span class="kw">const</span> parent = li.parentElement
+<span class="kw">const</span> children = parent.children
+<span class="kw">const</span> next = li.nextElementSibling
+<span class="kw">const</span> prev = li.previousElementSibling</pre>
+  </div>
+</div>
+
+<!-- ══ CH10 ══ -->
+<div class="chapter" id="ch10">
+  <span class="ch-label">Chapter 10 — Intermediate</span>
+  <h2>Events</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Events Complete</span></div>
+    <pre><span class="cmt">// ── addEventListener ──</span>
+<span class="kw">const</span> btn = document.<span class="fn">querySelector</span>(<span class="str">'#myBtn'</span>)
+
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, (event) =&gt; {
+  console.<span class="fn">log</span>(<span class="str">'Clicked!'</span>, event.target)
+})
+
+<span class="cmt">// ── Remove Event Listener ──</span>
+<span class="kw">const</span> <span class="fn">handler</span> = () =&gt; console.<span class="fn">log</span>(<span class="str">'click'</span>)
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, handler)
+btn.<span class="fn">removeEventListener</span>(<span class="str">'click'</span>, handler)
+
+<span class="cmt">// ── Event Object ──</span>
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, (e) =&gt; {
+  e.target         <span class="cmt">// jis element pe click hua</span>
+  e.currentTarget  <span class="cmt">// jis pe listener tha</span>
+  e.<span class="fn">preventDefault</span>()  <span class="cmt">// default action rokna (form submit, link)</span>
+  e.<span class="fn">stopPropagation</span>() <span class="cmt">// event bubbling rokna</span>
+  e.clientX, e.clientY  <span class="cmt">// mouse position</span>
+})
+
+<span class="cmt">// ── Common Events ──</span>
+<span class="cmt">// Mouse: click, dblclick, mouseenter, mouseleave, mousemove</span>
+<span class="cmt">// Keyboard: keydown, keyup, keypress</span>
+<span class="cmt">// Form: submit, change, input, focus, blur</span>
+<span class="cmt">// Window: load, DOMContentLoaded, resize, scroll</span>
+
+<span class="cmt">// ── Event Delegation (important!) ──</span>
+<span class="cmt">// 1000 items ke liye 1000 listeners nahi — parent pe ek</span>
+document.<span class="fn">querySelector</span>(<span class="str">'ul'</span>).<span class="fn">addEventListener</span>(<span class="str">'click'</span>, (e) =&gt; {
+  <span class="kw">if</span> (e.target.tagName === <span class="str">'LI'</span>) {
+    console.<span class="fn">log</span>(<span class="str">'List item clicked:'</span>, e.target.textContent)
+  }
+})
+
+<span class="cmt">// ── Form Events ──</span>
+document.<span class="fn">querySelector</span>(<span class="str">'form'</span>).<span class="fn">addEventListener</span>(<span class="str">'submit'</span>, (e) =&gt; {
+  e.<span class="fn">preventDefault</span>()
+  <span class="kw">const</span> data = <span class="kw">new</span> <span class="fn">FormData</span>(e.target)
+  console.<span class="fn">log</span>(data.<span class="fn">get</span>(<span class="str">'email'</span>))
+})
+
+<span class="cmt">// ── Keyboard Events ──</span>
+document.<span class="fn">addEventListener</span>(<span class="str">'keydown'</span>, (e) =&gt; {
+  <span class="kw">if</span> (e.key === <span class="str">'Escape'</span>) <span class="fn">closeModal</span>()
+  <span class="kw">if</span> (e.ctrlKey &amp;&amp; e.key === <span class="str">'s'</span>) { e.<span class="fn">preventDefault</span>(); <span class="fn">save</span>() }
+})</pre>
+  </div>
+</div>
+
+<!-- ══ CH11 ══ -->
+<div class="chapter" id="ch11">
+  <span class="ch-label">Chapter 11 — Intermediate</span>
+  <h2>ES6+ Modern JavaScript</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — ES6 to ES2024 Key Features</span></div>
+    <pre><span class="cmt">// ── Destructuring (Arrays + Objects) ──</span>
+<span class="kw">const</span> [a, b, ...rest] = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>]
+<span class="kw">const</span> { name, age: years, city = <span class="str">'Delhi'</span> } = person
+
+<span class="cmt">// ── Map (key-value, any type as key) ──</span>
+<span class="kw">const</span> map = <span class="kw">new</span> <span class="fn">Map</span>()
+map.<span class="fn">set</span>(<span class="str">'user'</span>, { name: <span class="str">'Rahul'</span> })
+map.<span class="fn">set</span>(<span class="num">42</span>, <span class="str">'number key!'</span>)
+map.<span class="fn">get</span>(<span class="str">'user'</span>)      <span class="cmt">// { name: 'Rahul' }</span>
+map.<span class="fn">has</span>(<span class="str">'user'</span>)      <span class="cmt">// true</span>
+map.<span class="fn">delete</span>(<span class="str">'user'</span>)
+map.size              <span class="cmt">// number of entries</span>
+<span class="kw">for</span> (<span class="kw">const</span> [key, val] <span class="kw">of</span> map) { console.<span class="fn">log</span>(key, val) }
+
+<span class="cmt">// ── Set (unique values only) ──</span>
+<span class="kw">const</span> set = <span class="kw">new</span> <span class="fn">Set</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">3</span>])   <span class="cmt">// {1, 2, 3}</span>
+set.<span class="fn">add</span>(<span class="num">4</span>)
+set.<span class="fn">has</span>(<span class="num">2</span>)          <span class="cmt">// true</span>
+set.<span class="fn">delete</span>(<span class="num">1</span>)
+<span class="cmt">// Remove duplicates from array:</span>
+<span class="kw">const</span> unique = [...<span class="kw">new</span> <span class="fn">Set</span>([<span class="num">1</span>,<span class="num">2</span>,<span class="num">2</span>,<span class="num">3</span>])]  <span class="cmt">// [1,2,3]</span>
+
+<span class="cmt">// ── Symbol ──</span>
+<span class="kw">const</span> id = <span class="fn">Symbol</span>(<span class="str">'id'</span>)
+<span class="kw">const</span> obj = { [id]: <span class="num">123</span> }   <span class="cmt">// hidden property</span>
+
+<span class="cmt">// ── Generators ──</span>
+<span class="kw">function</span>* <span class="fn">counter</span>() {
+  <span class="kw">yield</span> <span class="num">1</span>
+  <span class="kw">yield</span> <span class="num">2</span>
+  <span class="kw">yield</span> <span class="num">3</span>
+}
+<span class="kw">const</span> gen = <span class="fn">counter</span>()
+gen.<span class="fn">next</span>()   <span class="cmt">// { value: 1, done: false }</span>
+gen.<span class="fn">next</span>()   <span class="cmt">// { value: 2, done: false }</span>
+
+<span class="cmt">// ── Proxy ──</span>
+<span class="kw">const</span> handler = {
+  <span class="fn">get</span>(target, key) { <span class="kw">return</span> key <span class="kw">in</span> target ? target[key] : <span class="str">`${key} nahi mila`</span> }
+}
+<span class="kw">const</span> proxy = <span class="kw">new</span> <span class="fn">Proxy</span>({ name: <span class="str">'Rahul'</span> }, handler)
+proxy.name    <span class="cmt">// 'Rahul'</span>
+proxy.age     <span class="cmt">// 'age nahi mila'</span>
+
+<span class="cmt">// ── Nullish Assignment (ES2021) ──</span>
+x ??= <span class="str">'default'</span>   <span class="cmt">// assign only if null/undefined</span>
+x ||= <span class="str">'fallback'</span>  <span class="cmt">// assign if falsy</span>
+x &amp;&amp;= transform(x) <span class="cmt">// assign if truthy</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH12 ══ -->
+<div class="chapter" id="ch12">
+  <span class="ch-label">Chapter 12 — Intermediate</span>
+  <h2>Array Methods — The Power Tools</h2>
+  <p>Yeh methods roz kaam aate hain — React, Node.js, har jagah. Inhe achhe se seekho.</p>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — map, filter, reduce aur baaki sab</span></div>
+    <pre><span class="kw">const</span> products = [
+  { id: <span class="num">1</span>, name: <span class="str">'Laptop'</span>,  price: <span class="num">55000</span>, cat: <span class="str">'electronics'</span>, inStock: <span class="kw">true</span> },
+  { id: <span class="num">2</span>, name: <span class="str">'Shirt'</span>,   price: <span class="num">799</span>,   cat: <span class="str">'clothing'</span>,    inStock: <span class="kw">true</span> },
+  { id: <span class="num">3</span>, name: <span class="str">'Phone'</span>,   price: <span class="num">25000</span>, cat: <span class="str">'electronics'</span>, inStock: <span class="kw">false</span> },
+  { id: <span class="num">4</span>, name: <span class="str">'Jeans'</span>,   price: <span class="num">1500</span>,  cat: <span class="str">'clothing'</span>,    inStock: <span class="kw">true</span> },
+]
+
+<span class="cmt">// ── map: transform each item (new array return karta hai) ──</span>
+<span class="kw">const</span> names = products.<span class="fn">map</span>(p =&gt; p.name)
+<span class="cmt">// ['Laptop', 'Shirt', 'Phone', 'Jeans']</span>
+
+<span class="kw">const</span> discounted = products.<span class="fn">map</span>(p =&gt; ({ ...p, price: p.price * <span class="num">0.9</span> }))
+<span class="cmt">// 10% discount applied on all</span>
+
+<span class="cmt">// ── filter: condition match items (new array) ──</span>
+<span class="kw">const</span> electronics = products.<span class="fn">filter</span>(p =&gt; p.cat === <span class="str">'electronics'</span>)
+<span class="kw">const</span> available = products.<span class="fn">filter</span>(p =&gt; p.inStock)
+<span class="kw">const</span> cheap = products.<span class="fn">filter</span>(p =&gt; p.price &lt; <span class="num">2000</span>)
+
+<span class="cmt">// ── reduce: sab ko ek value mein compress ──</span>
+<span class="kw">const</span> totalValue = products.<span class="fn">reduce</span>((sum, p) =&gt; sum + p.price, <span class="num">0</span>)
+<span class="cmt">// 82299</span>
+
+<span class="kw">const</span> byCategory = products.<span class="fn">reduce</span>((acc, p) =&gt; {
+  acc[p.cat] = acc[p.cat] || []
+  acc[p.cat].<span class="fn">push</span>(p)
+  <span class="kw">return</span> acc
+}, {})
+<span class="cmt">// { electronics: [...], clothing: [...] }</span>
+
+<span class="cmt">// ── find/findIndex ──</span>
+<span class="kw">const</span> laptop = products.<span class="fn">find</span>(p =&gt; p.id === <span class="num">1</span>)
+<span class="kw">const</span> idx = products.<span class="fn">findIndex</span>(p =&gt; p.name === <span class="str">'Phone'</span>)
+
+<span class="cmt">// ── flatMap: map + flat combined ──</span>
+<span class="kw">const</span> words = [<span class="str">'hello world'</span>, <span class="str">'foo bar'</span>].<span class="fn">flatMap</span>(s =&gt; s.<span class="fn">split</span>(<span class="str">' '</span>))
+<span class="cmt">// ['hello', 'world', 'foo', 'bar']</span>
+
+<span class="cmt">// ── Chaining (very common in real code!) ──</span>
+<span class="kw">const</span> result = products
+  .<span class="fn">filter</span>(p =&gt; p.inStock)
+  .<span class="fn">filter</span>(p =&gt; p.cat === <span class="str">'electronics'</span>)
+  .<span class="fn">map</span>(p =&gt; ({ name: p.name, price: p.price }))
+  .<span class="fn">sort</span>((a, b) =&gt; a.price - b.price)</pre>
+  </div>
+</div>
+
+<!-- ══ CH13 ══ -->
+<div class="chapter" id="ch13">
+  <span class="ch-label">Chapter 13 — Intermediate</span>
+  <h2>Callbacks, Promises</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Callbacks → Promises → Promise Methods</span></div>
+    <pre><span class="cmt">// ── Callback: pehle ka tarika ──</span>
+<span class="kw">function</span> <span class="fn">getData</span>(id, <span class="fn">callback</span>) {
+  <span class="fn">setTimeout</span>(() =&gt; {
+    <span class="fn">callback</span>(<span class="kw">null</span>, { id, name: <span class="str">'Rahul'</span> })  <span class="cmt">// error-first pattern</span>
+  }, <span class="num">1000</span>)
+}
+<span class="fn">getData</span>(<span class="num">1</span>, (err, data) =&gt; {
+  <span class="kw">if</span> (err) { console.<span class="fn">error</span>(err); <span class="kw">return</span> }
+  console.<span class="fn">log</span>(data)
+})
+
+<span class="cmt">// ── Promise: modern way ──</span>
+<span class="kw">const</span> myPromise = <span class="kw">new</span> Promise((resolve, reject) =&gt; {
+  <span class="kw">const</span> success = <span class="kw">true</span>
+  <span class="kw">if</span> (success) <span class="fn">resolve</span>({ data: <span class="str">'Some data'</span> })
+  <span class="kw">else</span> <span class="fn">reject</span>(<span class="kw">new</span> Error(<span class="str">'Failed!'</span>))
+})
+
+myPromise
+  .<span class="fn">then</span>(data =&gt; console.<span class="fn">log</span>(<span class="str">'Success:'</span>, data))
+  .<span class="fn">catch</span>(err =&gt; console.<span class="fn">error</span>(<span class="str">'Error:'</span>, err))
+  .<span class="fn">finally</span>(() =&gt; console.<span class="fn">log</span>(<span class="str">'Always runs'</span>))
+
+<span class="cmt">// ── Promise Methods ──</span>
+
+<span class="cmt">// Promise.all: saari complete ho tab aage badho</span>
+<span class="fn">Promise</span>.<span class="fn">all</span>([
+  <span class="fn">fetch</span>(<span class="str">'/api/user'</span>),
+  <span class="fn">fetch</span>(<span class="str">'/api/products'</span>),
+  <span class="fn">fetch</span>(<span class="str">'/api/orders'</span>)
+]).<span class="fn">then</span>(([user, products, orders]) =&gt; {
+  <span class="cmt">// sab mil gaye!</span>
+})
+
+<span class="cmt">// Promise.allSettled: saari complete ho (fail bhi) ──</span>
+<span class="fn">Promise</span>.<span class="fn">allSettled</span>([p1, p2, p3]).<span class="fn">then</span>(results =&gt; {
+  results.<span class="fn">forEach</span>(r =&gt; {
+    <span class="kw">if</span> (r.status === <span class="str">'fulfilled'</span>) console.<span class="fn">log</span>(r.value)
+    <span class="kw">else</span> console.<span class="fn">error</span>(r.reason)
+  })
+})
+
+<span class="cmt">// Promise.race: jo pehle complete ho uska result ──</span>
+<span class="fn">Promise</span>.<span class="fn">race</span>([slowFetch, fastFetch]).<span class="fn">then</span>(first =&gt; console.<span class="fn">log</span>(first))
+
+<span class="cmt">// Promise.any: pehla successful result ──</span>
+<span class="fn">Promise</span>.<span class="fn">any</span>([p1, p2, p3]).<span class="fn">then</span>(first =&gt; console.<span class="fn">log</span>(first))</pre>
+  </div>
+</div>
+
+<!-- ══ CH14 ══ -->
+<div class="chapter" id="ch14">
+  <span class="ch-label">Chapter 14 — Intermediate</span>
+  <h2>Async / Await</h2>
+
+  <div class="def">
+    <div class="def-label">Definition</div>
+    <p><strong>async/await</strong> Promises ka ek syntactic sugar hai. <code>async</code> function hamesha Promise return karta hai. <code>await</code> se aap asynchronous code ko synchronous jaisa likhte ho — zyada readable.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Async/Await Patterns</span></div>
+    <pre><span class="cmt">// ── Basic async/await ──</span>
+<span class="kw">async function</span> <span class="fn">getUserData</span>(id) {
+  <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(`/api/users/${id}`)
+  <span class="kw">const</span> user = <span class="kw">await</span> response.<span class="fn">json</span>()
+  <span class="kw">return</span> user
+}
+
+<span class="cmt">// ── Error handling with try/catch ──</span>
+<span class="kw">async function</span> <span class="fn">loadData</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/data'</span>)
+    <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(`HTTP ${res.status}`)
+    <span class="kw">return</span> <span class="kw">await</span> res.<span class="fn">json</span>()
+  } <span class="kw">catch</span> (error) {
+    console.<span class="fn">error</span>(<span class="str">'Failed:'</span>, error.message)
+    <span class="kw">throw</span> error   <span class="cmt">// rethrow for caller</span>
+  } <span class="kw">finally</span> {
+    <span class="fn">hideSpinner</span>()
+  }
+}
+
+<span class="cmt">// ── Parallel execution (faster!) ──</span>
+<span class="kw">async function</span> <span class="fn">getDashboardData</span>() {
+  <span class="cmt">// ❌ Sequential (slow — wait for each):</span>
+  <span class="kw">const</span> user = <span class="kw">await</span> <span class="fn">getUser</span>()
+  <span class="kw">const</span> posts = <span class="kw">await</span> <span class="fn">getPosts</span>()    <span class="cmt">// waits for user first</span>
+
+  <span class="cmt">// ✅ Parallel (fast — start all at once):</span>
+  <span class="kw">const</span> [user, posts, stats] = <span class="kw">await</span> Promise.<span class="fn">all</span>([
+    <span class="fn">getUser</span>(), <span class="fn">getPosts</span>(), <span class="fn">getStats</span>()
+  ])
+  <span class="kw">return</span> { user, posts, stats }
+}
+
+<span class="cmt">// ── Async in loops ──</span>
+<span class="kw">const</span> ids = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+
+<span class="cmt">// Sequential (ek ke baad ek):</span>
+<span class="kw">for</span> (<span class="kw">const</span> id <span class="kw">of</span> ids) {
+  <span class="kw">const</span> user = <span class="kw">await</span> <span class="fn">fetchUser</span>(id)
+  console.<span class="fn">log</span>(user)
+}
+
+<span class="cmt">// Parallel (sab ek saath):</span>
+<span class="kw">const</span> users = <span class="kw">await</span> Promise.<span class="fn">all</span>(ids.<span class="fn">map</span>(id =&gt; <span class="fn">fetchUser</span>(id)))
+
+<span class="cmt">// ── Top-level await (modules mein) ──</span>
+<span class="kw">const</span> config = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/config.json'</span>).<span class="fn">then</span>(r =&gt; r.<span class="fn">json</span>())</pre>
+  </div>
+</div>
+
+<!-- ══ CH15 ══ -->
+<div class="chapter" id="ch15">
+  <span class="ch-label">Chapter 15 — Intermediate</span>
+  <h2>Fetch API & HTTP</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — CRUD with Fetch API</span></div>
+    <pre><span class="kw">const</span> BASE = <span class="str">'https://jsonplaceholder.typicode.com'</span>
+
+<span class="cmt">// ── GET ──</span>
+<span class="kw">const</span> <span class="fn">getUsers</span> = <span class="kw">async</span> () =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(`${BASE}/users`)
+  <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(<span class="str">'Fetch failed'</span>)
+  <span class="kw">return</span> res.<span class="fn">json</span>()
+}
+
+<span class="cmt">// ── POST ──</span>
+<span class="kw">const</span> <span class="fn">createPost</span> = <span class="kw">async</span> (data) =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(`${BASE}/posts`, {
+    method: <span class="str">'POST'</span>,
+    headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+    body: JSON.<span class="fn">stringify</span>(data)
+  })
+  <span class="kw">return</span> res.<span class="fn">json</span>()
+}
+
+<span class="cmt">// ── PUT (full update) ──</span>
+<span class="kw">const</span> <span class="fn">updatePost</span> = <span class="kw">async</span> (id, data) =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(`${BASE}/posts/${id}`, {
+    method: <span class="str">'PUT'</span>,
+    headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+    body: JSON.<span class="fn">stringify</span>(data)
+  })
+  <span class="kw">return</span> res.<span class="fn">json</span>()
+}
+
+<span class="cmt">// ── PATCH (partial update) ──</span>
+<span class="kw">const</span> <span class="fn">patchPost</span> = <span class="kw">async</span> (id, partial) =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(`${BASE}/posts/${id}`, {
+    method: <span class="str">'PATCH'</span>,
+    headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+    body: JSON.<span class="fn">stringify</span>(partial)
+  })
+  <span class="kw">return</span> res.<span class="fn">json</span>()
+}
+
+<span class="cmt">// ── DELETE ──</span>
+<span class="kw">const</span> <span class="fn">deletePost</span> = <span class="kw">async</span> (id) =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(`${BASE}/posts/${id}`, { method: <span class="str">'DELETE'</span> })
+  <span class="kw">return</span> res.status === <span class="num">200</span>
+}
+
+<span class="cmt">// ── With Auth Token ──</span>
+<span class="kw">const</span> <span class="fn">authFetch</span> = (url, options = {}) =&gt; {
+  <span class="kw">const</span> token = localStorage.<span class="fn">getItem</span>(<span class="str">'token'</span>)
+  <span class="kw">return</span> <span class="fn">fetch</span>(url, {
+    ...options,
+    headers: {
+      <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>,
+      <span class="str">'Authorization'</span>: `Bearer ${token}`,
+      ...options.headers
+    }
+  })
+}
+
+<span class="cmt">// ── AbortController (cancel request) ──</span>
+<span class="kw">const</span> controller = <span class="kw">new</span> AbortController()
+<span class="fn">fetch</span>(url, { signal: controller.signal })
+controller.<span class="fn">abort</span>()   <span class="cmt">// request cancel</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH16 ══ -->
+<div class="chapter" id="ch16">
+  <span class="ch-label">Chapter 16 — Advanced</span>
+  <h2>Closures & Scope</h2>
+  <p>Closures JS ka sabse important aur confusing concept hai. Interviews mein guaranteed poochha jaata hai.</p>
+
+  <div class="def">
+    <div class="def-label">Definition</div>
+    <p><strong>Closure</strong> ek function hai jo apne outer scope ke variables ko "yaad" rakhta hai — even after the outer function has returned. Har function ek closure hai. Closures se private variables aur state banate hain.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Closures Complete</span></div>
+    <pre><span class="cmt">// ── Basic Closure ──</span>
+<span class="kw">function</span> <span class="fn">makeCounter</span>() {
+  <span class="kw">let</span> count = <span class="num">0</span>   <span class="cmt">// private variable!</span>
+
+  <span class="kw">return</span> {
+    <span class="fn">increment</span>() { count++ },
+    <span class="fn">decrement</span>() { count-- },
+    <span class="fn">getCount</span>() { <span class="kw">return</span> count }
+  }
+}
+
+<span class="kw">const</span> counter = <span class="fn">makeCounter</span>()
+counter.<span class="fn">increment</span>()
+counter.<span class="fn">increment</span>()
+counter.<span class="fn">getCount</span>()   <span class="cmt">// 2</span>
+<span class="cmt">// count variable directly access nahi ho sakta!</span>
+
+<span class="cmt">// ── Closure with Parameters ──</span>
+<span class="kw">function</span> <span class="fn">multiplier</span>(factor) {
+  <span class="kw">return</span> (number) =&gt; number * factor   <span class="cmt">// factor yaad hai!</span>
+}
+<span class="kw">const</span> double = <span class="fn">multiplier</span>(<span class="num">2</span>)
+<span class="kw">const</span> triple = <span class="fn">multiplier</span>(<span class="num">3</span>)
+<span class="fn">double</span>(<span class="num">5</span>)   <span class="cmt">// 10</span>
+<span class="fn">triple</span>(<span class="num">5</span>)   <span class="cmt">// 15</span>
+
+<span class="cmt">// ── Scope Types ──</span>
+<span class="kw">let</span> global = <span class="str">"I'm global"</span>   <span class="cmt">// Global scope</span>
+
+<span class="kw">function</span> <span class="fn">outer</span>() {
+  <span class="kw">let</span> outerVar = <span class="str">"outer"</span>     <span class="cmt">// Function scope</span>
+
+  <span class="kw">function</span> <span class="fn">inner</span>() {
+    <span class="kw">let</span> innerVar = <span class="str">"inner"</span>   <span class="cmt">// Function scope</span>
+    console.<span class="fn">log</span>(global)      <span class="cmt">// ✅ accessible</span>
+    console.<span class="fn">log</span>(outerVar)    <span class="cmt">// ✅ accessible (closure)</span>
+  }
+
+  <span class="cmt">// console.log(innerVar) ❌ not accessible</span>
+}
+
+<span class="cmt">// ── Block Scope (let/const) ──</span>
+{
+  <span class="kw">let</span> blockVar = <span class="str">"only in block"</span>
+  <span class="kw">const</span> blockConst = <span class="str">"same"</span>
+  <span class="kw">var</span> leaks = <span class="str">"var leaks out!"</span>
+}
+<span class="cmt">// console.log(blockVar) ❌</span>
+<span class="cmt">// console.log(leaks) ✅ var leaks!</span>
+
+<span class="cmt">// ── Hoisting ──</span>
+console.<span class="fn">log</span>(x)   <span class="cmt">// undefined (var is hoisted)</span>
+<span class="kw">var</span> x = <span class="num">5</span>
+<span class="cmt">// console.log(y) ❌ ReferenceError (let/const not hoisted)</span>
+<span class="kw">let</span> y = <span class="num">10</span>
+
+<span class="fn">hello</span>()          <span class="cmt">// ✅ works! (function declaration hoisted)</span>
+<span class="kw">function</span> <span class="fn">hello</span>() { console.<span class="fn">log</span>(<span class="str">"hi"</span>) }
+
+<span class="cmt">// ── Practical: Memoization ──</span>
+<span class="kw">function</span> <span class="fn">memoize</span>(fn) {
+  <span class="kw">const</span> cache = <span class="kw">new</span> Map()   <span class="cmt">// closure over cache</span>
+  <span class="kw">return</span> <span class="kw">function</span>(...args) {
+    <span class="kw">const</span> key = JSON.<span class="fn">stringify</span>(args)
+    <span class="kw">if</span> (cache.<span class="fn">has</span>(key)) <span class="kw">return</span> cache.<span class="fn">get</span>(key)
+    <span class="kw">const</span> result = <span class="fn">fn</span>(...args)
+    cache.<span class="fn">set</span>(key, result)
+    <span class="kw">return</span> result
+  }
+}
+
+<span class="kw">const</span> expensiveFn = <span class="fn">memoize</span>((n) =&gt; n * n)
+<span class="fn">expensiveFn</span>(<span class="num">5</span>)   <span class="cmt">// calculate: 25</span>
+<span class="fn">expensiveFn</span>(<span class="num">5</span>)   <span class="cmt">// from cache: 25 (fast!)</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH17 ══ -->
+<div class="chapter" id="ch17">
+  <span class="ch-label">Chapter 17 — Advanced</span>
+  <h2>Prototypes & OOP (Classes)</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Classes, Inheritance, Static, Private</span></div>
+    <pre><span class="cmt">// ── Class (ES6+) ──</span>
+<span class="kw">class</span> <span class="cls">Animal</span> {
+  <span class="cmt">// Private fields (ES2022)</span>
+  #name
+  #sound
+
+  <span class="kw">constructor</span>(name, sound) {
+    <span class="kw">this</span>.#name = name
+    <span class="kw">this</span>.#sound = sound
+  }
+
+  <span class="fn">speak</span>() {
+    <span class="kw">return</span> <span class="str">`${<span class="kw">this</span>.#name} says ${<span class="kw">this</span>.#sound}`</span>
+  }
+
+  <span class="cmt">// Getter</span>
+  <span class="kw">get</span> <span class="fn">name</span>() { <span class="kw">return</span> <span class="kw">this</span>.#name }
+
+  <span class="cmt">// Setter</span>
+  <span class="kw">set</span> <span class="fn">name</span>(value) {
+    <span class="kw">if</span> (!value) <span class="kw">throw new</span> Error(<span class="str">'Name required'</span>)
+    <span class="kw">this</span>.#name = value
+  }
+
+  <span class="cmt">// Static method (instance nahi, class pe call hota hai)</span>
+  <span class="kw">static</span> <span class="fn">create</span>(name, sound) { <span class="kw">return new</span> <span class="cls">Animal</span>(name, sound) }
+}
+
+<span class="cmt">// ── Inheritance ──</span>
+<span class="kw">class</span> <span class="cls">Dog</span> <span class="kw">extends</span> <span class="cls">Animal</span> {
+  #breed
+
+  <span class="kw">constructor</span>(name, breed) {
+    <span class="kw">super</span>(name, <span class="str">'Woof'</span>)   <span class="cmt">// parent constructor</span>
+    <span class="kw">this</span>.#breed = breed
+  }
+
+  <span class="fn">fetch</span>(item) { <span class="kw">return</span> <span class="str">`${<span class="kw">this</span>.name} fetches ${item}!`</span> }
+
+  <span class="fn">speak</span>() {
+    <span class="kw">return</span> <span class="kw">super</span>.<span class="fn">speak</span>() + <span class="str">' (tail wagging)'</span>   <span class="cmt">// extend parent</span>
+  }
+}
+
+<span class="kw">const</span> dog = <span class="kw">new</span> <span class="cls">Dog</span>(<span class="str">'Bruno'</span>, <span class="str">'Labrador'</span>)
+dog.<span class="fn">speak</span>()     <span class="cmt">// "Bruno says Woof (tail wagging)"</span>
+dog.<span class="fn">fetch</span>(<span class="str">'ball'</span>)  <span class="cmt">// "Bruno fetches ball!"</span>
+dog <span class="kw">instanceof</span> <span class="cls">Dog</span>     <span class="cmt">// true</span>
+dog <span class="kw">instanceof</span> <span class="cls">Animal</span>  <span class="cmt">// true</span>
+
+<span class="cmt">// ── Mixin Pattern ──</span>
+<span class="kw">const</span> Serializable = (Base) =&gt; <span class="kw">class extends</span> Base {
+  <span class="fn">toJSON</span>() { <span class="kw">return</span> JSON.<span class="fn">stringify</span>(<span class="kw">this</span>) }
+  <span class="kw">static</span> <span class="fn">fromJSON</span>(json) { <span class="kw">return</span> Object.<span class="fn">assign</span>(<span class="kw">new this</span>(), JSON.<span class="fn">parse</span>(json)) }
+}
+
+<span class="kw">class</span> <span class="cls">User</span> <span class="kw">extends</span> <span class="fn">Serializable</span>(<span class="cls">Animal</span>) {
+  <span class="kw">constructor</span>(name) { <span class="kw">super</span>(name, <span class="str">'Hello'</span>) }
+}</pre>
+  </div>
+</div>
+
+<!-- ══ CH18 ══ -->
+<div class="chapter" id="ch18">
+  <span class="ch-label">Chapter 18 — Advanced</span>
+  <h2>Error Handling</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Custom Errors + Global Handling</span></div>
+    <pre><span class="cmt">// ── Basic try/catch/finally ──</span>
+<span class="kw">try</span> {
+  <span class="kw">const</span> data = JSON.<span class="fn">parse</span>(<span class="str">'invalid json{'</span>)   <span class="cmt">// throws SyntaxError</span>
+} <span class="kw">catch</span> (error) {
+  console.<span class="fn">log</span>(error.name)    <span class="cmt">// "SyntaxError"</span>
+  console.<span class="fn">log</span>(error.message) <span class="cmt">// "Unexpected token..."</span>
+  console.<span class="fn">log</span>(error.stack)   <span class="cmt">// full stack trace</span>
+} <span class="kw">finally</span> {
+  console.<span class="fn">log</span>(<span class="str">'Always runs (cleanup yahan)'</span>)
+}
+
+<span class="cmt">// ── Custom Error Classes ──</span>
+<span class="kw">class</span> <span class="cls">AppError</span> <span class="kw">extends</span> Error {
+  <span class="kw">constructor</span>(message, statusCode = <span class="num">500</span>, code = <span class="str">'UNKNOWN_ERROR'</span>) {
+    <span class="kw">super</span>(message)
+    <span class="kw">this</span>.name = <span class="str">'AppError'</span>
+    <span class="kw">this</span>.statusCode = statusCode
+    <span class="kw">this</span>.code = code
+  }
+}
+
+<span class="kw">class</span> <span class="cls">NotFoundError</span> <span class="kw">extends</span> <span class="cls">AppError</span> {
+  <span class="kw">constructor</span>(resource) {
+    <span class="kw">super</span>(`${resource} not found`, <span class="num">404</span>, <span class="str">'NOT_FOUND'</span>)
+  }
+}
+
+<span class="kw">class</span> <span class="cls">ValidationError</span> <span class="kw">extends</span> <span class="cls">AppError</span> {
+  <span class="kw">constructor</span>(field, message) {
+    <span class="kw">super</span>(`Validation failed: ${message}`, <span class="num">400</span>, <span class="str">'VALIDATION_ERROR'</span>)
+    <span class="kw">this</span>.field = field
+  }
+}
+
+<span class="cmt">// Usage:</span>
+<span class="kw">function</span> <span class="fn">findUser</span>(id) {
+  <span class="kw">const</span> user = db.<span class="fn">find</span>(id)
+  <span class="kw">if</span> (!user) <span class="kw">throw new</span> <span class="cls">NotFoundError</span>(<span class="str">'User'</span>)
+  <span class="kw">return</span> user
+}
+
+<span class="kw">try</span> {
+  <span class="fn">findUser</span>(<span class="num">999</span>)
+} <span class="kw">catch</span> (err) {
+  <span class="kw">if</span> (err <span class="kw">instanceof</span> <span class="cls">NotFoundError</span>) console.<span class="fn">log</span>(<span class="str">'404:'</span>, err.message)
+  <span class="kw">else if</span> (err <span class="kw">instanceof</span> <span class="cls">ValidationError</span>) console.<span class="fn">log</span>(<span class="str">'400:'</span>, err.message)
+  <span class="kw">else</span> <span class="kw">throw</span> err   <span class="cmt">// unknown error re-throw</span>
+}
+
+<span class="cmt">// ── Global Error Handling ──</span>
+window.<span class="fn">addEventListener</span>(<span class="str">'error'</span>, (e) =&gt; {
+  console.<span class="fn">error</span>(<span class="str">'Uncaught error:'</span>, e.error)
+})
+
+window.<span class="fn">addEventListener</span>(<span class="str">'unhandledrejection'</span>, (e) =&gt; {
+  console.<span class="fn">error</span>(<span class="str">'Unhandled promise:'</span>, e.reason)
+})</pre>
+  </div>
+</div>
+
+<!-- ══ CH19 ══ -->
+<div class="chapter" id="ch19">
+  <span class="ch-label">Chapter 19 — Advanced</span>
+  <h2>ES Modules (ESM)</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Import / Export Patterns</span></div>
+    <pre><span class="cmt">// ── utils.js — Export karna ──</span>
+
+<span class="cmt">// Named exports (multiple allowed)</span>
+<span class="kw">export const</span> PI = <span class="num">3.14159</span>
+<span class="kw">export function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b }
+<span class="kw">export class</span> <span class="cls">Calculator</span> { <span class="fn">add</span>(a,b) { <span class="kw">return</span> a+b } }
+
+<span class="cmt">// Default export (sirf ek)</span>
+<span class="kw">export default function</span> <span class="fn">formatDate</span>(date) {
+  <span class="kw">return</span> <span class="kw">new</span> Date(date).<span class="fn">toLocaleDateString</span>(<span class="str">'en-IN'</span>)
+}
+
+<span class="cmt">// ── main.js — Import karna ──</span>
+<span class="kw">import</span> formatDate <span class="kw">from</span> <span class="str">'./utils.js'</span>          <span class="cmt">// default import</span>
+<span class="kw">import</span> { PI, add, Calculator } <span class="kw">from</span> <span class="str">'./utils.js'</span>  <span class="cmt">// named imports</span>
+<span class="kw">import</span> { add <span class="kw">as</span> sum } <span class="kw">from</span> <span class="str">'./utils.js'</span>      <span class="cmt">// rename</span>
+<span class="kw">import</span> * <span class="kw">as</span> Utils <span class="kw">from</span> <span class="str">'./utils.js'</span>          <span class="cmt">// all as namespace</span>
+
+<span class="cmt">// Dynamic import (lazy loading)</span>
+<span class="kw">const</span> module = <span class="kw">await</span> <span class="kw">import</span>(<span class="str">'./heavy-module.js'</span>)
+
+<span class="cmt">// Conditional import:</span>
+<span class="kw">if</span> (isAdmin) {
+  <span class="kw">const</span> { AdminPanel } = <span class="kw">await</span> <span class="kw">import</span>(<span class="str">'./admin.js'</span>)
+}</pre>
+  </div>
+</div>
+
+<!-- ══ CH20 ══ -->
+<div class="chapter" id="ch20">
+  <span class="ch-label">Chapter 20 — Advanced</span>
+  <h2>Design Patterns</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — 5 Important Patterns</span></div>
+    <pre><span class="cmt">// ── 1. Singleton — ek hi instance ──</span>
+<span class="kw">class</span> <span class="cls">Config</span> {
+  <span class="kw">static</span> #instance
+  #settings = {}
+
+  <span class="kw">static</span> <span class="fn">getInstance</span>() {
+    <span class="kw">if</span> (!<span class="cls">Config</span>.#instance) <span class="cls">Config</span>.#instance = <span class="kw">new</span> <span class="cls">Config</span>()
+    <span class="kw">return</span> <span class="cls">Config</span>.#instance
+  }
+  <span class="fn">set</span>(key, val) { <span class="kw">this</span>.#settings[key] = val }
+  <span class="fn">get</span>(key) { <span class="kw">return</span> <span class="kw">this</span>.#settings[key] }
+}
+<span class="kw">const</span> config = Config.<span class="fn">getInstance</span>()
+
+<span class="cmt">// ── 2. Observer — subscribe/publish ──</span>
+<span class="kw">class</span> <span class="cls">EventEmitter</span> {
+  #listeners = <span class="kw">new</span> Map()
+
+  <span class="fn">on</span>(event, fn) {
+    <span class="kw">if</span> (!<span class="kw">this</span>.#listeners.<span class="fn">has</span>(event)) <span class="kw">this</span>.#listeners.<span class="fn">set</span>(event, [])
+    <span class="kw">this</span>.#listeners.<span class="fn">get</span>(event).<span class="fn">push</span>(fn)
+    <span class="kw">return</span> () =&gt; <span class="kw">this</span>.<span class="fn">off</span>(event, fn)   <span class="cmt">// unsubscribe fn</span>
+  }
+
+  <span class="fn">off</span>(event, fn) {
+    <span class="kw">const</span> fns = <span class="kw">this</span>.#listeners.<span class="fn">get</span>(event) ?? []
+    <span class="kw">this</span>.#listeners.<span class="fn">set</span>(event, fns.<span class="fn">filter</span>(f =&gt; f !== fn))
+  }
+
+  <span class="fn">emit</span>(event, ...args) {
+    (<span class="kw">this</span>.#listeners.<span class="fn">get</span>(event) ?? []).<span class="fn">forEach</span>(fn =&gt; <span class="fn">fn</span>(...args))
+  }
+}
+<span class="kw">const</span> bus = <span class="kw">new</span> <span class="cls">EventEmitter</span>()
+bus.<span class="fn">on</span>(<span class="str">'login'</span>, user =&gt; console.<span class="fn">log</span>(<span class="str">'User logged in:'</span>, user))
+bus.<span class="fn">emit</span>(<span class="str">'login'</span>, { name: <span class="str">'Rahul'</span> })
+
+<span class="cmt">// ── 3. Factory — object creation ──</span>
+<span class="kw">function</span> <span class="fn">createUser</span>(type, name) {
+  <span class="kw">const</span> base = { name, createdAt: <span class="kw">new</span> Date() }
+  <span class="kw">const</span> roles = {
+    admin:   { ...base, permissions: [<span class="str">'read'</span>, <span class="str">'write'</span>, <span class="str">'delete'</span>] },
+    editor:  { ...base, permissions: [<span class="str">'read'</span>, <span class="str">'write'</span>] },
+    viewer:  { ...base, permissions: [<span class="str">'read'</span>] }
+  }
+  <span class="kw">return</span> roles[type] ?? roles.viewer
+}
+
+<span class="cmt">// ── 4. Module Pattern ──</span>
+<span class="kw">const</span> CartStore = (() =&gt; {
+  <span class="kw">let</span> items = []
+
+  <span class="kw">return</span> {
+    <span class="fn">add</span>(item) { items = [...items, item] },
+    <span class="fn">remove</span>(id) { items = items.<span class="fn">filter</span>(i =&gt; i.id !== id) },
+    <span class="fn">getAll</span>() { <span class="kw">return</span> [...items] },
+    <span class="fn">getTotal</span>() { <span class="kw">return</span> items.<span class="fn">reduce</span>((s, i) =&gt; s + i.price, <span class="num">0</span>) }
+  }
+})()
+
+<span class="cmt">// ── 5. Decorator Pattern ──</span>
+<span class="kw">function</span> <span class="fn">withLogging</span>(fn) {
+  <span class="kw">return</span> <span class="kw">async function</span>(...args) {
+    console.<span class="fn">time</span>(fn.name)
+    <span class="kw">const</span> result = <span class="kw">await</span> <span class="fn">fn</span>(...args)
+    console.<span class="fn">timeEnd</span>(fn.name)
+    <span class="kw">return</span> result
+  }
+}
+<span class="kw">const</span> loggedFetch = <span class="fn">withLogging</span>(fetch)   <span class="cmt">// time log karo automatically</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH21 ══ -->
+<div class="chapter" id="ch21">
+  <span class="ch-label">Chapter 21 — Advanced</span>
+  <h2>Browser Web APIs</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — localStorage, sessionStorage, Clipboard, Geolocation, WebSocket</span></div>
+    <pre><span class="cmt">// ── localStorage (permanent) ──</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">'user'</span>, JSON.<span class="fn">stringify</span>({ name: <span class="str">'Rahul'</span> }))
+<span class="kw">const</span> user = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">'user'</span>))
+localStorage.<span class="fn">removeItem</span>(<span class="str">'user'</span>)
+localStorage.<span class="fn">clear</span>()
+
+<span class="cmt">// ── sessionStorage (tab close hone pe clear) ──</span>
+sessionStorage.<span class="fn">setItem</span>(<span class="str">'cart'</span>, JSON.<span class="fn">stringify</span>(cartData))
+
+<span class="cmt">// ── Clipboard API ──</span>
+<span class="kw">async function</span> <span class="fn">copyToClipboard</span>(text) {
+  <span class="kw">await</span> navigator.clipboard.<span class="fn">writeText</span>(text)
+  console.<span class="fn">log</span>(<span class="str">'Copied!'</span>)
+}
+<span class="kw">const</span> text = <span class="kw">await</span> navigator.clipboard.<span class="fn">readText</span>()
+
+<span class="cmt">// ── Geolocation ──</span>
+navigator.geolocation.<span class="fn">getCurrentPosition</span>(
+  (pos) =&gt; console.<span class="fn">log</span>(pos.coords.latitude, pos.coords.longitude),
+  (err) =&gt; console.<span class="fn">error</span>(<span class="str">'Location denied'</span>)
+)
+
+<span class="cmt">// ── Intersection Observer (lazy load, scroll effects) ──</span>
+<span class="kw">const</span> observer = <span class="kw">new</span> <span class="fn">IntersectionObserver</span>((entries) =&gt; {
+  entries.<span class="fn">forEach</span>(entry =&gt; {
+    <span class="kw">if</span> (entry.isIntersecting) {
+      entry.target.classList.<span class="fn">add</span>(<span class="str">'visible'</span>)
+      observer.<span class="fn">unobserve</span>(entry.target)
+    }
+  })
+}, { threshold: <span class="num">0.1</span> })
+
+document.<span class="fn">querySelectorAll</span>(<span class="str">'.card'</span>).<span class="fn">forEach</span>(el =&gt; observer.<span class="fn">observe</span>(el))
+
+<span class="cmt">// ── WebSocket (real-time) ──</span>
+<span class="kw">const</span> ws = <span class="kw">new</span> <span class="fn">WebSocket</span>(<span class="str">'wss://chat.example.com'</span>)
+ws.onopen = () =&gt; ws.<span class="fn">send</span>(JSON.<span class="fn">stringify</span>({ type: <span class="str">'join'</span>, room: <span class="str">'general'</span> }))
+ws.onmessage = (e) =&gt; console.<span class="fn">log</span>(JSON.<span class="fn">parse</span>(e.data))
+ws.onclose = () =&gt; console.<span class="fn">log</span>(<span class="str">'Disconnected'</span>)
+
+<span class="cmt">// ── Web Workers (background thread) ──</span>
+<span class="kw">const</span> worker = <span class="kw">new</span> <span class="fn">Worker</span>(<span class="str">'worker.js'</span>)
+worker.<span class="fn">postMessage</span>({ data: bigArray })
+worker.onmessage = (e) =&gt; console.<span class="fn">log</span>(<span class="str">'Result:'</span>, e.data)</pre>
+  </div>
+</div>
+
+<!-- ══ CH22 ══ -->
+<div class="chapter" id="ch22">
+  <span class="ch-label">Chapter 22 — Advanced</span>
+  <h2>Performance Optimization</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Debounce, Throttle, Virtual Scroll, Lazy Load</span></div>
+    <pre><span class="cmt">// ── Debounce (last call ke baad X ms wait) ──</span>
+<span class="kw">function</span> <span class="fn">debounce</span>(fn, delay = <span class="num">300</span>) {
+  <span class="kw">let</span> timer
+  <span class="kw">return</span> <span class="kw">function</span>(...args) {
+    <span class="fn">clearTimeout</span>(timer)
+    timer = <span class="fn">setTimeout</span>(() =&gt; <span class="fn">fn</span>.<span class="fn">apply</span>(<span class="kw">this</span>, args), delay)
+  }
+}
+<span class="kw">const</span> debouncedSearch = <span class="fn">debounce</span>(searchAPI, <span class="num">500</span>)
+searchInput.<span class="fn">addEventListener</span>(<span class="str">'input'</span>, debouncedSearch)
+
+<span class="cmt">// ── Throttle (X ms mein sirf ek baar chalao) ──</span>
+<span class="kw">function</span> <span class="fn">throttle</span>(fn, limit = <span class="num">200</span>) {
+  <span class="kw">let</span> lastRun = <span class="num">0</span>
+  <span class="kw">return</span> <span class="kw">function</span>(...args) {
+    <span class="kw">if</span> (Date.<span class="fn">now</span>() - lastRun >= limit) {
+      lastRun = Date.<span class="fn">now</span>()
+      <span class="kw">return</span> <span class="fn">fn</span>.<span class="fn">apply</span>(<span class="kw">this</span>, args)
+    }
+  }
+}
+window.<span class="fn">addEventListener</span>(<span class="str">'scroll'</span>, <span class="fn">throttle</span>(updateScrollbar, <span class="num">100</span>))
+
+<span class="cmt">// ── Lazy Loading Images ──</span>
+<span class="kw">const</span> lazyImages = document.<span class="fn">querySelectorAll</span>(<span class="str">'img[data-src]'</span>)
+<span class="kw">const</span> imgObserver = <span class="kw">new</span> <span class="fn">IntersectionObserver</span>(entries =&gt; {
+  entries.<span class="fn">forEach</span>(({ isIntersecting, target }) =&gt; {
+    <span class="kw">if</span> (isIntersecting) {
+      target.src = target.dataset.src
+      imgObserver.<span class="fn">unobserve</span>(target)
+    }
+  })
+})
+lazyImages.<span class="fn">forEach</span>(img =&gt; imgObserver.<span class="fn">observe</span>(img))
+
+<span class="cmt">// ── requestAnimationFrame (smooth animations) ──</span>
+<span class="kw">function</span> <span class="fn">animate</span>(timestamp) {
+  <span class="cmt">// 60fps pe chalega automatically</span>
+  element.style.transform = `translateX(${timestamp / <span class="num">10</span>}px)`
+  requestAnimationFrame(animate)
+}
+requestAnimationFrame(animate)
+
+<span class="cmt">// ── Performance measurement ──</span>
+performance.<span class="fn">mark</span>(<span class="str">'start'</span>)
+<span class="cmt">// ... code ...</span>
+performance.<span class="fn">mark</span>(<span class="str">'end'</span>)
+performance.<span class="fn">measure</span>(<span class="str">'my-task'</span>, <span class="str">'start'</span>, <span class="str">'end'</span>)
+<span class="kw">const</span> [measure] = performance.<span class="fn">getEntriesByName</span>(<span class="str">'my-task'</span>)
+console.<span class="fn">log</span>(measure.duration + <span class="str">'ms'</span>)</pre>
+  </div>
+</div>
+
+<!-- ══ PROJECTS ══ -->
+<div class="divider"></div>
+<div class="chapter" id="proj">
+  <span class="ch-label">Projects</span>
+  <h2>Job-Oriented JavaScript Projects</h2>
+  <p>Yeh 5 projects resume ke liye best hain — real companies mein exactly yeh cheezein use hoti hain.</p>
+
+  <!-- PROJECT 1 -->
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">01</div>
+      <div>
+        <div class="proj-title">Expense Tracker</div>
+        <div class="proj-sub">CRUD + localStorage + Charts + Filter</div>
+      </div>
+      <span class="proj-level lb">Beginner</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Income/expense add karo, category assign karo, chart se visual dekho, filter karo, localStorage mein save. Pure vanilla JS — no libraries!</div>
+      <div class="tags"><span class="tag">DOM</span><span class="tag">localStorage</span><span class="tag">Array Methods</span><span class="tag">Chart.js</span><span class="tag">Events</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Expense Tracker Core</span></div>
+        <pre><span class="kw">class</span> <span class="cls">ExpenseTracker</span> {
+  #transactions
+
+  <span class="kw">constructor</span>() {
+    <span class="kw">this</span>.#transactions = <span class="fn">JSON</span>.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">'transactions'</span>)) ?? []
+    <span class="kw">this</span>.<span class="fn">render</span>()
+  }
+
+  <span class="fn">add</span>({ description, amount, category, type }) {
+    <span class="kw">const</span> tx = {
+      id: Date.<span class="fn">now</span>(),
+      description, amount: <span class="fn">parseFloat</span>(amount),
+      category, type,   <span class="cmt">// 'income' | 'expense'</span>
+      date: <span class="kw">new</span> Date().<span class="fn">toISOString</span>()
+    }
+    <span class="kw">this</span>.#transactions.<span class="fn">push</span>(tx)
+    <span class="kw">this</span>.<span class="fn">save</span>()
+    <span class="kw">this</span>.<span class="fn">render</span>()
+  }
+
+  <span class="fn">remove</span>(id) {
+    <span class="kw">this</span>.#transactions = <span class="kw">this</span>.#transactions.<span class="fn">filter</span>(t =&gt; t.id !== id)
+    <span class="kw">this</span>.<span class="fn">save</span>()
+    <span class="kw">this</span>.<span class="fn">render</span>()
+  }
+
+  <span class="fn">getBalance</span>() {
+    <span class="kw">return</span> <span class="kw">this</span>.#transactions.<span class="fn">reduce</span>((sum, t) =&gt;
+      t.type === <span class="str">'income'</span> ? sum + t.amount : sum - t.amount, <span class="num">0</span>
+    )
+  }
+
+  <span class="fn">getByCategory</span>(category) {
+    <span class="kw">return</span> category === <span class="str">'all'</span>
+      ? <span class="kw">this</span>.#transactions
+      : <span class="kw">this</span>.#transactions.<span class="fn">filter</span>(t =&gt; t.category === category)
+  }
+
+  <span class="fn">getStats</span>() {
+    <span class="kw">const</span> income = <span class="kw">this</span>.#transactions
+      .<span class="fn">filter</span>(t =&gt; t.type === <span class="str">'income'</span>)
+      .<span class="fn">reduce</span>((s, t) =&gt; s + t.amount, <span class="num">0</span>)
+    <span class="kw">const</span> expense = <span class="kw">this</span>.#transactions
+      .<span class="fn">filter</span>(t =&gt; t.type === <span class="str">'expense'</span>)
+      .<span class="fn">reduce</span>((s, t) =&gt; s + t.amount, <span class="num">0</span>)
+    <span class="kw">return</span> { income, expense, balance: income - expense }
+  }
+
+  <span class="fn">save</span>() { localStorage.<span class="fn">setItem</span>(<span class="str">'transactions'</span>, JSON.<span class="fn">stringify</span>(<span class="kw">this</span>.#transactions)) }
+
+  <span class="fn">render</span>() {
+    <span class="kw">const</span> { income, expense, balance } = <span class="kw">this</span>.<span class="fn">getStats</span>()
+    document.<span class="fn">getElementById</span>(<span class="str">'balance'</span>).textContent = `₹${balance.<span class="fn">toLocaleString</span>()}`
+    <span class="cmt">// ... render list ...</span>
+  }
+}
+
+<span class="kw">const</span> tracker = <span class="kw">new</span> <span class="cls">ExpenseTracker</span>()
+
+document.<span class="fn">getElementById</span>(<span class="str">'form'</span>).<span class="fn">addEventListener</span>(<span class="str">'submit'</span>, (e) =&gt; {
+  e.<span class="fn">preventDefault</span>()
+  <span class="kw">const</span> data = Object.<span class="fn">fromEntries</span>(<span class="kw">new</span> FormData(e.target))
+  tracker.<span class="fn">add</span>(data)
+  e.target.<span class="fn">reset</span>()
+})</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">02</div>
+      <div>
+        <div class="proj-title">Real-Time Search & Filter</div>
+        <div class="proj-sub">Debounce + Sorting + Pagination + URL Params</div>
+      </div>
+      <span class="proj-level lm">Intermediate</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Product search with live filtering, multi-column sort, pagination, aur URL sync (copy karke dusre ko bhejo). Companies mein yeh exact feature bahut use hota hai.</div>
+      <div class="tags"><span class="tag">URLSearchParams</span><span class="tag">Debounce</span><span class="tag">Array Methods</span><span class="tag">History API</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Search with URL Sync</span></div>
+        <pre><span class="kw">class</span> <span class="cls">SearchManager</span> {
+  #data; #filtered; #page = <span class="num">1</span>; #perPage = <span class="num">10</span>
+
+  <span class="kw">constructor</span>(data) {
+    <span class="kw">this</span>.#data = data
+    <span class="kw">this</span>.<span class="fn">loadFromURL</span>()
+    <span class="kw">this</span>.<span class="fn">attachListeners</span>()
+  }
+
+  <span class="fn">loadFromURL</span>() {
+    <span class="kw">const</span> params = <span class="kw">new</span> URLSearchParams(window.location.search)
+    <span class="kw">this</span>.<span class="fn">search</span>(params.<span class="fn">get</span>(<span class="str">'q'</span>) ?? <span class="str">''</span>)
+    <span class="kw">this</span>.#page = +params.<span class="fn">get</span>(<span class="str">'page'</span>) || <span class="num">1</span>
+  }
+
+  <span class="fn">search</span>(query) {
+    <span class="kw">const</span> q = query.<span class="fn">toLowerCase</span>()
+    <span class="kw">this</span>.#filtered = <span class="kw">this</span>.#data.<span class="fn">filter</span>(item =&gt;
+      item.name.<span class="fn">toLowerCase</span>().<span class="fn">includes</span>(q) ||
+      item.category.<span class="fn">toLowerCase</span>().<span class="fn">includes</span>(q)
+    )
+    <span class="kw">this</span>.#page = <span class="num">1</span>
+    <span class="kw">this</span>.<span class="fn">syncURL</span>({ q: query })
+    <span class="kw">this</span>.<span class="fn">render</span>()
+  }
+
+  <span class="fn">sort</span>(field, direction = <span class="str">'asc'</span>) {
+    <span class="kw">this</span>.#filtered.<span class="fn">sort</span>((a, b) =&gt; {
+      <span class="kw">const</span> [va, vb] = [a[field], b[field]]
+      <span class="kw">return</span> direction === <span class="str">'asc'</span>
+        ? <span class="kw">typeof</span> va === <span class="str">'string'</span> ? va.<span class="fn">localeCompare</span>(vb) : va - vb
+        : <span class="kw">typeof</span> va === <span class="str">'string'</span> ? vb.<span class="fn">localeCompare</span>(va) : vb - va
+    })
+    <span class="kw">this</span>.<span class="fn">render</span>()
+  }
+
+  <span class="fn">getPage</span>() {
+    <span class="kw">const</span> start = (<span class="kw">this</span>.#page - <span class="num">1</span>) * <span class="kw">this</span>.#perPage
+    <span class="kw">return</span> <span class="kw">this</span>.#filtered.<span class="fn">slice</span>(start, start + <span class="kw">this</span>.#perPage)
+  }
+
+  <span class="fn">syncURL</span>(params) {
+    <span class="kw">const</span> sp = <span class="kw">new</span> URLSearchParams(window.location.search)
+    Object.<span class="fn">entries</span>(params).<span class="fn">forEach</span>(([k, v]) =&gt; v ? sp.<span class="fn">set</span>(k, v) : sp.<span class="fn">delete</span>(k))
+    history.<span class="fn">replaceState</span>({}, <span class="str">''</span>, `?${sp}`)
+  }
+
+  <span class="fn">attachListeners</span>() {
+    <span class="kw">const</span> debouncedSearch = <span class="fn">debounce</span>(q =&gt; <span class="kw">this</span>.<span class="fn">search</span>(q), <span class="num">400</span>)
+    document.<span class="fn">getElementById</span>(<span class="str">'search'</span>)
+      .<span class="fn">addEventListener</span>(<span class="str">'input'</span>, e =&gt; debouncedSearch(e.target.value))
+  }
+
+  <span class="fn">render</span>() { <span class="cmt">/* render table + pagination UI */</span> }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 3 -->
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">03</div>
+      <div>
+        <div class="proj-title">Image Gallery with Lazy Loading</div>
+        <div class="proj-sub">Intersection Observer + Masonry Layout + Lightbox</div>
+      </div>
+      <span class="proj-level lm">Intermediate</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Unsplash API se images fetch karo, lazy load karo as user scrolls, click pe lightbox open ho, keyboard navigation support karo. Portfolio ke liye perfect!</div>
+      <div class="tags"><span class="tag">Intersection Observer</span><span class="tag">Fetch API</span><span class="tag">Keyboard Events</span><span class="tag">CSS Grid</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Lazy Gallery + Lightbox</span></div>
+        <pre><span class="kw">class</span> <span class="cls">ImageGallery</span> {
+  #images = []; #currentIndex = <span class="num">0</span>
+
+  <span class="kw">async</span> <span class="fn">init</span>() {
+    <span class="kw">this</span>.#images = <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">fetchImages</span>()
+    <span class="kw">this</span>.<span class="fn">renderGrid</span>()
+    <span class="kw">this</span>.<span class="fn">setupLazyLoad</span>()
+    <span class="kw">this</span>.<span class="fn">setupLightbox</span>()
+  }
+
+  <span class="kw">async</span> <span class="fn">fetchImages</span>(page = <span class="num">1</span>) {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(`https://picsum.photos/v2/list?page=${page}&limit=20`)
+    <span class="kw">return</span> res.<span class="fn">json</span>()
+  }
+
+  <span class="fn">renderGrid</span>() {
+    <span class="kw">const</span> grid = document.<span class="fn">getElementById</span>(<span class="str">'gallery'</span>)
+    <span class="kw">this</span>.#images.<span class="fn">forEach</span>((img, i) =&gt; {
+      <span class="kw">const</span> el = document.<span class="fn">createElement</span>(<span class="str">'div'</span>)
+      el.className = <span class="str">'gallery-item'</span>
+      el.dataset.index = i
+      el.innerHTML = <span class="str">`
+        &lt;img
+          data-src="https://picsum.photos/id/${img.id}/400/300"
+          alt="${img.author}"
+          class="lazy"
+          loading="lazy"
+        /&gt;
+        &lt;div class="overlay"&gt;${img.author}&lt;/div&gt;
+      `</span>
+      el.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () =&gt; <span class="kw">this</span>.<span class="fn">openLightbox</span>(i))
+      grid.<span class="fn">appendChild</span>(el)
+    })
+  }
+
+  <span class="fn">setupLazyLoad</span>() {
+    <span class="kw">const</span> io = <span class="kw">new</span> <span class="fn">IntersectionObserver</span>((entries) =&gt; {
+      entries.<span class="fn">forEach</span>(({ isIntersecting, target }) =&gt; {
+        <span class="kw">if</span> (isIntersecting) {
+          target.src = target.dataset.src
+          target.onload = () =&gt; target.classList.<span class="fn">add</span>(<span class="str">'loaded'</span>)
+          io.<span class="fn">unobserve</span>(target)
+        }
+      })
+    }, { rootMargin: <span class="str">'200px'</span> })
+
+    document.<span class="fn">querySelectorAll</span>(<span class="str">'.lazy'</span>).<span class="fn">forEach</span>(img =&gt; io.<span class="fn">observe</span>(img))
+  }
+
+  <span class="fn">setupLightbox</span>() {
+    document.<span class="fn">addEventListener</span>(<span class="str">'keydown'</span>, (e) =&gt; {
+      <span class="kw">if</span> (!<span class="kw">this</span>.lightboxOpen) <span class="kw">return</span>
+      <span class="kw">if</span> (e.key === <span class="str">'ArrowRight'</span>) <span class="kw">this</span>.<span class="fn">next</span>()
+      <span class="kw">if</span> (e.key === <span class="str">'ArrowLeft'</span>)  <span class="kw">this</span>.<span class="fn">prev</span>()
+      <span class="kw">if</span> (e.key === <span class="str">'Escape'</span>)      <span class="kw">this</span>.<span class="fn">closeLightbox</span>()
+    })
+  }
+
+  <span class="fn">openLightbox</span>(index) {
+    <span class="kw">this</span>.#currentIndex = index
+    <span class="kw">this</span>.lightboxOpen = <span class="kw">true</span>
+    <span class="kw">const</span> img = <span class="kw">this</span>.#images[index]
+    document.<span class="fn">getElementById</span>(<span class="str">'lightbox-img'</span>).src =
+      `https://picsum.photos/id/${img.id}/1200/800`
+    document.<span class="fn">getElementById</span>(<span class="str">'lightbox'</span>).classList.<span class="fn">add</span>(<span class="str">'open'</span>)
+  }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 4 -->
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">04</div>
+      <div>
+        <div class="proj-title">Real-Time Chat App</div>
+        <div class="proj-sub">WebSocket + localStorage + Notifications</div>
+      </div>
+      <span class="proj-level la">Advanced</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">WebSocket se real-time messaging, typing indicator, notification permission, message history localStorage mein, emoji support, aur message reactions. Full-stack project ke liye best!</div>
+      <div class="tags"><span class="tag">WebSocket</span><span class="tag">Notifications API</span><span class="tag">EventEmitter</span><span class="tag">localStorage</span><span class="tag">Closures</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Chat Client Core</span></div>
+        <pre><span class="kw">class</span> <span class="cls">ChatClient</span> {
+  #ws; #username; #messages = []; #typingTimeout
+
+  <span class="kw">constructor</span>(serverUrl) {
+    <span class="kw">this</span>.#username = localStorage.<span class="fn">getItem</span>(<span class="str">'username'</span>) || <span class="str">'Anonymous'</span>
+    <span class="kw">this</span>.#messages = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">'messages'</span>)) ?? []
+    <span class="kw">this</span>.<span class="fn">connect</span>(serverUrl)
+    <span class="kw">this</span>.<span class="fn">requestNotifications</span>()
+  }
+
+  <span class="fn">connect</span>(url) {
+    <span class="kw">this</span>.#ws = <span class="kw">new</span> WebSocket(url)
+
+    <span class="kw">this</span>.#ws.onopen = () =&gt; {
+      <span class="kw">this</span>.<span class="fn">send</span>({ type: <span class="str">'join'</span>, username: <span class="kw">this</span>.#username })
+      console.<span class="fn">log</span>(<span class="str">'Connected!'</span>)
+    }
+
+    <span class="kw">this</span>.#ws.onmessage = (event) =&gt; {
+      <span class="kw">const</span> msg = JSON.<span class="fn">parse</span>(event.data)
+      <span class="kw">this</span>.<span class="fn">handleMessage</span>(msg)
+    }
+
+    <span class="kw">this</span>.#ws.onclose = () =&gt; {
+      console.<span class="fn">log</span>(<span class="str">'Disconnected. Reconnecting...'</span>)
+      <span class="fn">setTimeout</span>(() =&gt; <span class="kw">this</span>.<span class="fn">connect</span>(url), <span class="num">3000</span>)   <span class="cmt">// auto reconnect</span>
+    }
+  }
+
+  <span class="fn">handleMessage</span>(msg) {
+    <span class="kw">switch</span> (msg.type) {
+      <span class="kw">case</span> <span class="str">'message'</span>:
+        <span class="kw">this</span>.#messages.<span class="fn">push</span>(msg)
+        <span class="kw">this</span>.<span class="fn">saveMessages</span>()
+        <span class="kw">this</span>.<span class="fn">renderMessage</span>(msg)
+        <span class="kw">if</span> (document.hidden) <span class="kw">this</span>.<span class="fn">notify</span>(msg)
+        <span class="kw">break</span>
+      <span class="kw">case</span> <span class="str">'typing'</span>:
+        <span class="kw">this</span>.<span class="fn">showTyping</span>(msg.username)
+        <span class="kw">break</span>
+      <span class="kw">case</span> <span class="str">'react'</span>:
+        <span class="kw">this</span>.<span class="fn">addReaction</span>(msg.msgId, msg.emoji)
+        <span class="kw">break</span>
+    }
+  }
+
+  <span class="fn">sendMessage</span>(text) {
+    <span class="kw">if</span> (!text.trim()) <span class="kw">return</span>
+    <span class="kw">this</span>.<span class="fn">send</span>({ type: <span class="str">'message'</span>, text, username: <span class="kw">this</span>.#username, time: Date.<span class="fn">now</span>() })
+  }
+
+  <span class="fn">sendTyping</span>() {
+    <span class="fn">clearTimeout</span>(<span class="kw">this</span>.#typingTimeout)
+    <span class="kw">this</span>.<span class="fn">send</span>({ type: <span class="str">'typing'</span>, username: <span class="kw">this</span>.#username })
+    <span class="kw">this</span>.#typingTimeout = <span class="fn">setTimeout</span>(() =&gt;
+      <span class="kw">this</span>.<span class="fn">send</span>({ type: <span class="str">'stopTyping'</span>, username: <span class="kw">this</span>.#username }), <span class="num">1500</span>
+    )
+  }
+
+  <span class="fn">send</span>(data) { <span class="kw">this</span>.#ws.send(JSON.<span class="fn">stringify</span>(data)) }
+
+  <span class="kw">async</span> <span class="fn">requestNotifications</span>() {
+    <span class="kw">if</span> (Notification.permission === <span class="str">'default'</span>) {
+      <span class="kw">await</span> Notification.<span class="fn">requestPermission</span>()
+    }
+  }
+
+  <span class="fn">notify</span>(msg) {
+    <span class="kw">if</span> (Notification.permission !== <span class="str">'granted'</span>) <span class="kw">return</span>
+    <span class="kw">new</span> Notification(msg.username, { body: msg.text, icon: <span class="str">'/icon.png'</span> })
+  }
+
+  <span class="fn">saveMessages</span>() {
+    <span class="kw">const</span> recent = <span class="kw">this</span>.#messages.<span class="fn">slice</span>(-<span class="num">50</span>)   <span class="cmt">// last 50 only</span>
+    localStorage.<span class="fn">setItem</span>(<span class="str">'messages'</span>, JSON.<span class="fn">stringify</span>(recent))
+  }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 5 -->
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">05</div>
+      <div>
+        <div class="proj-title">Mini JavaScript Framework</div>
+        <div class="proj-sub">Reactivity + Virtual DOM + Component System</div>
+      </div>
+      <span class="proj-level la">Advanced</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Apna khud ka mini reactive framework banao — state change pe automatic UI update, virtual DOM diffing, component lifecycle. Yeh project interview mein sab impress ho jaate hain!</div>
+      <div class="tags"><span class="tag">Proxy</span><span class="tag">Closures</span><span class="tag">OOP</span><span class="tag">Reactivity</span><span class="tag">Design Patterns</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JS — Reactive State + Auto Re-render</span></div>
+        <pre><span class="cmt">// ── Reactive State with Proxy ──</span>
+<span class="kw">function</span> <span class="fn">reactive</span>(data, <span class="fn">onChange</span>) {
+  <span class="kw">return new</span> <span class="fn">Proxy</span>(data, {
+    <span class="fn">set</span>(target, key, value) {
+      target[key] = value
+      <span class="fn">onChange</span>(key, value)   <span class="cmt">// trigger re-render</span>
+      <span class="kw">return</span> <span class="kw">true</span>
+    }
+  })
+}
+
+<span class="cmt">// ── Simple Component Class ──</span>
+<span class="kw">class</span> <span class="cls">Component</span> {
+  #element; #state; #mounted = <span class="kw">false</span>
+
+  <span class="kw">constructor</span>(selector, initialState) {
+    <span class="kw">this</span>.#element = document.<span class="fn">querySelector</span>(selector)
+    <span class="kw">this</span>.#state = <span class="fn">reactive</span>(initialState, () =&gt; <span class="kw">this</span>.<span class="fn">update</span>())
+  }
+
+  <span class="fn">setState</span>(partial) {
+    Object.<span class="fn">assign</span>(<span class="kw">this</span>.#state, partial)
+  }
+
+  <span class="fn">get</span> state() { <span class="kw">return</span> <span class="kw">this</span>.#state }
+
+  <span class="fn">mount</span>() {
+    <span class="kw">this</span>.<span class="fn">onBeforeMount</span>()
+    <span class="kw">this</span>.#element.innerHTML = <span class="kw">this</span>.<span class="fn">render</span>()
+    <span class="kw">this</span>.<span class="fn">attachEvents</span>()
+    <span class="kw">this</span>.#mounted = <span class="kw">true</span>
+    <span class="kw">this</span>.<span class="fn">onMount</span>()
+  }
+
+  <span class="fn">update</span>() {
+    <span class="kw">if</span> (!<span class="kw">this</span>.#mounted) <span class="kw">return</span>
+    <span class="kw">this</span>.#element.innerHTML = <span class="kw">this</span>.<span class="fn">render</span>()
+    <span class="kw">this</span>.<span class="fn">attachEvents</span>()
+  }
+
+  <span class="fn">render</span>() { <span class="kw">return</span> <span class="str">''</span> }         <span class="cmt">// subclass mein override karo</span>
+  <span class="fn">attachEvents</span>() {}              <span class="cmt">// subclass mein override karo</span>
+  <span class="fn">onBeforeMount</span>() {}
+  <span class="fn">onMount</span>() {}
+}
+
+<span class="cmt">// ── Usage: Counter Component ──</span>
+<span class="kw">class</span> <span class="cls">Counter</span> <span class="kw">extends</span> <span class="cls">Component</span> {
+  <span class="kw">constructor</span>() { <span class="kw">super</span>(<span class="str">'#app'</span>, { count: <span class="num">0</span>, step: <span class="num">1</span> }) }
+
+  <span class="fn">render</span>() {
+    <span class="kw">return</span> <span class="str">`
+      &lt;h1&gt;Count: ${<span class="kw">this</span>.state.count}&lt;/h1&gt;
+      &lt;input type="number" id="step" value="${<span class="kw">this</span>.state.step}" min="1" /&gt;
+      &lt;button id="inc"&gt;+ ${<span class="kw">this</span>.state.step}&lt;/button&gt;
+      &lt;button id="dec"&gt;- ${<span class="kw">this</span>.state.step}&lt;/button&gt;
+      &lt;button id="reset"&gt;Reset&lt;/button&gt;
+    `</span>
+  }
+
+  <span class="fn">attachEvents</span>() {
+    document.<span class="fn">getElementById</span>(<span class="str">'inc'</span>).<span class="fn">onclick</span> =
+      () =&gt; <span class="kw">this</span>.<span class="fn">setState</span>({ count: <span class="kw">this</span>.state.count + <span class="kw">this</span>.state.step })
+    document.<span class="fn">getElementById</span>(<span class="str">'dec'</span>).<span class="fn">onclick</span> =
+      () =&gt; <span class="kw">this</span>.<span class="fn">setState</span>({ count: <span class="kw">this</span>.state.count - <span class="kw">this</span>.state.step })
+    document.<span class="fn">getElementById</span>(<span class="str">'reset'</span>).<span class="fn">onclick</span> =
+      () =&gt; <span class="kw">this</span>.<span class="fn">setState</span>({ count: <span class="num">0</span> })
+    document.<span class="fn">getElementById</span>(<span class="str">'step'</span>).oninput = (e) =&gt;
+      <span class="kw">this</span>.<span class="fn">setState</span>({ step: +e.target.value })
+  }
+}
+
+<span class="kw">const</span> counter = <span class="kw">new</span> <span class="cls">Counter</span>()
+counter.<span class="fn">mount</span>()   <span class="cmt">// state change = automatic re-render!</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTERVIEW -->
+<div class="divider"></div>
+<div class="chapter" id="interview">
+  <span class="ch-label">Interview Prep</span>
+  <h2>Top JavaScript Interview Questions</h2>
+
+  <table>
+    <tr><th>#</th><th>Question</th><th>Answer (Short)</th></tr>
+    <tr><td>1</td><td>var vs let vs const?</td><td>var: function-scoped, hoisted. let: block-scoped, changeable. const: block-scoped, fixed reference.</td></tr>
+    <tr><td>2</td><td>== vs ===?</td><td>== type convert karta hai (loose). === nahi (strict). Hamesha === use karo.</td></tr>
+    <tr><td>3</td><td>Closure kya hai?</td><td>Function jo apne outer scope ke variables yaad rakhta hai — even after outer function return ho jaye.</td></tr>
+    <tr><td>4</td><td>Event Delegation kya hai?</td><td>Child elements pe listener lagane ki jagah parent pe lagao — performance improve hoti hai.</td></tr>
+    <tr><td>5</td><td>Promise vs async/await?</td><td>async/await Promise ka syntactic sugar hai. Dono async code handle karte hain — await zyada readable hai.</td></tr>
+    <tr><td>6</td><td>Debounce vs Throttle?</td><td>Debounce: last call ke baad delay. Throttle: fixed interval mein sirf ek baar. Search = debounce, scroll = throttle.</td></tr>
+    <tr><td>7</td><td>Prototype chain kya hai?</td><td>JS objects ek chain mein linked hote hain. Property nahi mili toh prototype mein dhundho — root tak.</td></tr>
+    <tr><td>8</td><td>this kya hota hai?</td><td>Context pe depend karta hai. Arrow functions apna this nahi banate — parent ka use karte hain.</td></tr>
+    <tr><td>9</td><td>Event Loop kya hai?</td><td>JS single-threaded hai. Call stack, microtask queue (Promises), macrotask queue (setTimeout) — yeh sab milke async chalate hain.</td></tr>
+    <tr><td>10</td><td>null vs undefined?</td><td>undefined = declared but not assigned. null = intentionally empty. typeof null === 'object' — famous JS bug.</td></tr>
+    <tr><td>11</td><td>map vs forEach?</td><td>map: new array return karta hai. forEach: sirf loop karta hai, nothing return. map chain ho sakta hai.</td></tr>
+    <tr><td>12</td><td>Immutability kya hai?</td><td>Data directly mutate mat karo — naya copy banao. Spread operator ya map/filter use karo. React mein zaruri hai.</td></tr>
+  </table>
+
+  <div class="section">
+    <h3>12-Week JavaScript Learning Roadmap</h3>
+    <div class="cb">
+      <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">ROADMAP</span></div>
+      <pre>Week 1:   Variables, Types, Operators, Conditionals, Loops
+Week 2:   Functions, Arrays, Objects, String Methods
+Week 3:   DOM Manipulation, Events, Forms
+Week 4:   ES6+ (Arrow fn, Destructuring, Spread, Map/Set)
+Week 5:   Array Methods (map, filter, reduce, find)
+Week 6:   Async JS — Callbacks, Promises, async/await, Fetch
+Week 7:   Closures, Scope, Hoisting, this keyword
+Week 8:   OOP — Classes, Inheritance, Private fields
+Week 9:   Design Patterns, Error Handling, Modules
+Week 10:  Project 1 + 2 banao (Expense Tracker + Search)
+Week 11:  Project 3 + 4 banao (Gallery + Chat)
+Week 12:  Project 5 (Mini Framework) + React start karo! 🚀
+
+Parallel: Git/GitHub, Chrome DevTools Console, VS Code</pre>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 JOB TIP</strong>
+    JS interviews mein live coding hoti hai — LeetCode pe Easy/Medium problems zaroor practice karo. Array manipulation, string problems, aur object transformations most common hain. Aloud sochke explain karo — communication bhi check hoti hai!
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<footer>
+  <span style="color:var(--js)">JS</span> &nbsp;·&nbsp; JavaScript Complete Notes &nbsp;·&nbsp; Basics to Advanced &nbsp;·&nbsp; Job Oriented &nbsp;·&nbsp; <span style="color:var(--green)">Happy Coding! 🚀</span>
+</footer>
+
+</div><!-- /main -->
+</body>
+</html>
